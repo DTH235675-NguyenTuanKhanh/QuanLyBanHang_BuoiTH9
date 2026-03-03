@@ -31,6 +31,13 @@
             components = new System.ComponentModel.Container();
             groupBox2 = new GroupBox();
             dataGridView = new DataGridView();
+            IDcol = new DataGridViewTextBoxColumn();
+            LoaiSanPham = new DataGridViewTextBoxColumn();
+            HangSanXuat = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn4 = new DataGridViewTextBoxColumn();
+            HinhAnh = new DataGridViewImageColumn();
             sanPhamBindingSource1 = new BindingSource(components);
             sanPhamBindingSource = new BindingSource(components);
             groupBox1 = new GroupBox();
@@ -57,13 +64,6 @@
             btnXoa = new Button();
             btnSua = new Button();
             btnThem = new Button();
-            IDcol = new DataGridViewTextBoxColumn();
-            LoaiSanPham = new DataGridViewTextBoxColumn();
-            HangSanXuat = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn4 = new DataGridViewTextBoxColumn();
-            HinhAnh = new DataGridViewImageColumn();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             ((System.ComponentModel.ISupportInitialize)sanPhamBindingSource1).BeginInit();
@@ -103,6 +103,60 @@
             dataGridView.Size = new Size(1261, 343);
             dataGridView.TabIndex = 0;
             dataGridView.CellFormatting += dataGridView_CellFormatting;
+            // 
+            // IDcol
+            // 
+            IDcol.DataPropertyName = "ID";
+            IDcol.FillWeight = 42.78075F;
+            IDcol.HeaderText = "ID";
+            IDcol.MinimumWidth = 6;
+            IDcol.Name = "IDcol";
+            // 
+            // LoaiSanPham
+            // 
+            LoaiSanPham.DataPropertyName = "TenLoai";
+            LoaiSanPham.HeaderText = "LoaiSanPham";
+            LoaiSanPham.MinimumWidth = 6;
+            LoaiSanPham.Name = "LoaiSanPham";
+            // 
+            // HangSanXuat
+            // 
+            HangSanXuat.DataPropertyName = "TenHangSanXuat";
+            HangSanXuat.HeaderText = "HangSanXuat";
+            HangSanXuat.MinimumWidth = 6;
+            HangSanXuat.Name = "HangSanXuat";
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            dataGridViewTextBoxColumn2.DataPropertyName = "TenSanPham";
+            dataGridViewTextBoxColumn2.FillWeight = 108.174171F;
+            dataGridViewTextBoxColumn2.HeaderText = "TenSanPham";
+            dataGridViewTextBoxColumn2.MinimumWidth = 6;
+            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            dataGridViewTextBoxColumn3.DataPropertyName = "DonGia";
+            dataGridViewTextBoxColumn3.FillWeight = 108.174171F;
+            dataGridViewTextBoxColumn3.HeaderText = "DonGia";
+            dataGridViewTextBoxColumn3.MinimumWidth = 6;
+            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            // 
+            // dataGridViewTextBoxColumn4
+            // 
+            dataGridViewTextBoxColumn4.DataPropertyName = "SoLuong";
+            dataGridViewTextBoxColumn4.FillWeight = 108.174171F;
+            dataGridViewTextBoxColumn4.HeaderText = "SoLuong";
+            dataGridViewTextBoxColumn4.MinimumWidth = 6;
+            dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            // 
+            // HinhAnh
+            // 
+            HinhAnh.DataPropertyName = "HinhAnh";
+            HinhAnh.HeaderText = "HinhAnh";
+            HinhAnh.ImageLayout = DataGridViewImageCellLayout.Zoom;
+            HinhAnh.MinimumWidth = 6;
+            HinhAnh.Name = "HinhAnh";
             // 
             // sanPhamBindingSource1
             // 
@@ -316,6 +370,7 @@
             btnThoat.TabIndex = 9;
             btnThoat.Text = "Thoát";
             btnThoat.UseVisualStyleBackColor = true;
+            btnThoat.Click += btnThoat_Click;
             // 
             // btnHuyBo
             // 
@@ -371,60 +426,6 @@
             btnThem.Text = "Thêm";
             btnThem.UseVisualStyleBackColor = true;
             btnThem.Click += btnThem_Click;
-            // 
-            // IDcol
-            // 
-            IDcol.DataPropertyName = "ID";
-            IDcol.FillWeight = 42.78075F;
-            IDcol.HeaderText = "ID";
-            IDcol.MinimumWidth = 6;
-            IDcol.Name = "IDcol";
-            // 
-            // LoaiSanPham
-            // 
-            LoaiSanPham.DataPropertyName = "TenLoai";
-            LoaiSanPham.HeaderText = "LoaiSanPham";
-            LoaiSanPham.MinimumWidth = 6;
-            LoaiSanPham.Name = "LoaiSanPham";
-            // 
-            // HangSanXuat
-            // 
-            HangSanXuat.DataPropertyName = "TenHangSanXuat";
-            HangSanXuat.HeaderText = "HangSanXuat";
-            HangSanXuat.MinimumWidth = 6;
-            HangSanXuat.Name = "HangSanXuat";
-            // 
-            // dataGridViewTextBoxColumn2
-            // 
-            dataGridViewTextBoxColumn2.DataPropertyName = "TenSanPham";
-            dataGridViewTextBoxColumn2.FillWeight = 108.174171F;
-            dataGridViewTextBoxColumn2.HeaderText = "TenSanPham";
-            dataGridViewTextBoxColumn2.MinimumWidth = 6;
-            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
-            // 
-            // dataGridViewTextBoxColumn3
-            // 
-            dataGridViewTextBoxColumn3.DataPropertyName = "DonGia";
-            dataGridViewTextBoxColumn3.FillWeight = 108.174171F;
-            dataGridViewTextBoxColumn3.HeaderText = "DonGia";
-            dataGridViewTextBoxColumn3.MinimumWidth = 6;
-            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
-            // 
-            // dataGridViewTextBoxColumn4
-            // 
-            dataGridViewTextBoxColumn4.DataPropertyName = "SoLuong";
-            dataGridViewTextBoxColumn4.FillWeight = 108.174171F;
-            dataGridViewTextBoxColumn4.HeaderText = "SoLuong";
-            dataGridViewTextBoxColumn4.MinimumWidth = 6;
-            dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
-            // 
-            // HinhAnh
-            // 
-            HinhAnh.DataPropertyName = "HinhAnh";
-            HinhAnh.HeaderText = "HinhAnh";
-            HinhAnh.ImageLayout = DataGridViewImageCellLayout.Zoom;
-            HinhAnh.MinimumWidth = 6;
-            HinhAnh.Name = "HinhAnh";
             // 
             // frmSanPham
             // 
