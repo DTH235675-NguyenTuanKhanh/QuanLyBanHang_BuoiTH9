@@ -47,6 +47,7 @@
             btnSua = new Button();
             btnLapHoaDon = new Button();
             btnInHoaDon = new Button();
+            btnNhap = new Button();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             ((System.ComponentModel.ISupportInitialize)hoaDonBindingSource).BeginInit();
@@ -138,7 +139,7 @@
             // 
             btnThoat.AutoSize = true;
             btnThoat.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            btnThoat.Location = new Point(901, 372);
+            btnThoat.Location = new Point(837, 372);
             btnThoat.Margin = new Padding(3, 4, 3, 4);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(86, 38);
@@ -151,20 +152,21 @@
             // 
             btnXuat.AutoSize = true;
             btnXuat.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            btnXuat.Location = new Point(1012, 372);
+            btnXuat.Location = new Point(948, 372);
             btnXuat.Margin = new Padding(3, 4, 3, 4);
             btnXuat.Name = "btnXuat";
             btnXuat.Size = new Size(118, 38);
             btnXuat.TabIndex = 12;
             btnXuat.Text = "Xuất Excel..";
             btnXuat.UseVisualStyleBackColor = true;
+            btnXuat.Click += btnXuat_Click;
             // 
             // btnTimKiem
             // 
             btnTimKiem.AutoSize = true;
             btnTimKiem.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
             btnTimKiem.ForeColor = Color.Black;
-            btnTimKiem.Location = new Point(763, 372);
+            btnTimKiem.Location = new Point(699, 372);
             btnTimKiem.Margin = new Padding(3, 4, 3, 4);
             btnTimKiem.Name = "btnTimKiem";
             btnTimKiem.Size = new Size(111, 38);
@@ -178,7 +180,7 @@
             btnXoa.AutoSize = true;
             btnXoa.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
             btnXoa.ForeColor = Color.Red;
-            btnXoa.Location = new Point(657, 372);
+            btnXoa.Location = new Point(593, 372);
             btnXoa.Margin = new Padding(3, 4, 3, 4);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(86, 38);
@@ -191,7 +193,7 @@
             // 
             btnSua.AutoSize = true;
             btnSua.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            btnSua.Location = new Point(552, 372);
+            btnSua.Location = new Point(488, 372);
             btnSua.Margin = new Padding(3, 4, 3, 4);
             btnSua.Name = "btnSua";
             btnSua.Size = new Size(86, 38);
@@ -205,7 +207,7 @@
             btnLapHoaDon.AutoSize = true;
             btnLapHoaDon.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
             btnLapHoaDon.ForeColor = Color.Blue;
-            btnLapHoaDon.Location = new Point(148, 372);
+            btnLapHoaDon.Location = new Point(84, 372);
             btnLapHoaDon.Margin = new Padding(3, 4, 3, 4);
             btnLapHoaDon.Name = "btnLapHoaDon";
             btnLapHoaDon.Size = new Size(182, 38);
@@ -219,7 +221,7 @@
             btnInHoaDon.AutoSize = true;
             btnInHoaDon.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
             btnInHoaDon.ForeColor = Color.Black;
-            btnInHoaDon.Location = new Point(346, 372);
+            btnInHoaDon.Location = new Point(282, 372);
             btnInHoaDon.Margin = new Padding(3, 4, 3, 4);
             btnInHoaDon.Name = "btnInHoaDon";
             btnInHoaDon.Size = new Size(182, 38);
@@ -227,11 +229,25 @@
             btnInHoaDon.Text = "In hóa đơn...";
             btnInHoaDon.UseVisualStyleBackColor = true;
             // 
+            // btnNhap
+            // 
+            btnNhap.AutoSize = true;
+            btnNhap.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
+            btnNhap.Location = new Point(1092, 372);
+            btnNhap.Margin = new Padding(3, 4, 3, 4);
+            btnNhap.Name = "btnNhap";
+            btnNhap.Size = new Size(126, 38);
+            btnNhap.TabIndex = 15;
+            btnNhap.Text = "Nhập Excel..";
+            btnNhap.UseVisualStyleBackColor = true;
+            btnNhap.Click += btnNhap_Click;
+            // 
             // frmHoaDon
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1308, 450);
+            Controls.Add(btnNhap);
             Controls.Add(btnInHoaDon);
             Controls.Add(btnThoat);
             Controls.Add(btnXuat);
@@ -272,5 +288,6 @@
         private Button btnSua;
         private Button btnLapHoaDon;
         private Button btnInHoaDon;
+        private Button btnNhap;
     }
 }

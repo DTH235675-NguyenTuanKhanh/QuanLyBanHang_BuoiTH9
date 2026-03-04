@@ -1,4 +1,5 @@
-﻿using QuanLyBanHang.Data;
+﻿using ClosedXML.Excel;
+using QuanLyBanHang.Data;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -154,6 +155,92 @@ namespace QuanLyBanHang.Forms
             else
             {
                 ((DataTable)dataGridView.DataSource).DefaultView.RowFilter = "";
+            }
+        }
+
+        private void btnNhap_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Title = "Chọn file Excel khách hàng";
+            openFileDialog.Filter = "Tập tin Excel|*.xls;*.xlsx";
+
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    using (XLWorkbook workbook = new XLWorkbook(openFileDialog.FileName))
+                    {
+                        IXLWorksheet worksheet = workbook.Worksheet(1);
+                        // Bỏ qua dòng tiêu đề (dòng 1), bắt đầu đọc từ dòng thứ 2
+                        var rows = worksheet.RowsUsed().Skip(1);
+
+                        int count = 0;
+                        foreach (var row in rows)
+                        {
+                            KhachHang kh = new KhachHang();
+                            // Giả sử thứ tự cột trong Excel: Họ tên (1), Điện thoại (2), Địa chỉ (3), Email (4)
+                            kh.HoVaTen = row.Cell(1).Value.ToString();
+                            kh.DienThoai = row.Cell(2).Value.ToString();
+                            kh.DiaChi = row.Cell(3).Value.ToString();
+                         
+
+                            context.KhachHang.Add(kh);
+                            count++;
+                        }
+
+                        context.SaveChanges();
+                        MessageBox.Show($"Đã nhập thành công {count} khách hàng vào hệ thống.", "Thành công");
+
+                        // Gọi lại hàm load để cập nhật GridView
+                        frmKhachHang_Load(sender, e);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi nhập file: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void btnXuat_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Title = "Xuất danh sách khách hàng ra Excel";
+            saveFileDialog.Filter = "Tập tin Excel|*.xlsx";
+            // Tự động đặt tên file theo ngày hiện tại
+            saveFileDialog.FileName = "DanhSachKhachHang_" + DateTime.Now.ToString("dd_MM_yyyy") + ".xlsx";
+
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    DataTable table = new DataTable();
+                    // Định nghĩa các cột cho bảng dữ liệu khách hàng
+                    table.Columns.Add("ID", typeof(int));
+                    table.Columns.Add("HoVaTen", typeof(string));
+                    table.Columns.Add("DienThoai", typeof(string));
+                    table.Columns.Add("DiaChi", typeof(string));
+                 
+
+                    // Lấy dữ liệu khách hàng từ Context
+                    var danhSach = context.KhachHang.ToList();
+                    foreach (var kh in danhSach)
+                    {
+                        table.Rows.Add(kh.ID, kh.HoVaTen, kh.DienThoai, kh.DiaChi);
+                    }
+
+                    using (XLWorkbook wb = new XLWorkbook())
+                    {
+                        var sheet = wb.Worksheets.Add(table, "KhachHang");
+                        sheet.Columns().AdjustToContents(); // Tự động căn chỉnh độ rộng cột
+                        wb.SaveAs(saveFileDialog.FileName);
+                        MessageBox.Show("Xuất dữ liệu khách hàng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi xuất file: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
     }

@@ -1,4 +1,5 @@
-﻿using QuanLyBanHang.Data;
+﻿using ClosedXML.Excel;
+using QuanLyBanHang.Data;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -160,6 +161,102 @@ namespace QuanLyBanHang.Forms
         private void btnThoat_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        private void btnXuat_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Title = "Xuất danh sách nhân viên ra Excel";
+            saveFileDialog.Filter = "Tập tin Excel|*.xlsx";
+            saveFileDialog.FileName = "DanhSachNhanVien_" + DateTime.Now.ToString("dd_MM_yyyy") + ".xlsx";
+
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    DataTable table = new DataTable();
+                    // Định nghĩa các cột cho file Excel
+                    table.Columns.Add("ID", typeof(int));
+                    table.Columns.Add("HoVaTen", typeof(string));
+                    table.Columns.Add("DienThoai", typeof(string));
+                    table.Columns.Add("DiaChi", typeof(string));
+                    table.Columns.Add("TenDangNhap", typeof(string));
+                    table.Columns.Add("QuyenHan", typeof(string)); // Xuất dạng chữ cho dễ đọc
+
+                    var danhSach = context.NhanVien.ToList();
+                    foreach (var nv in danhSach)
+                    {
+                        table.Rows.Add(
+                            nv.Id,
+                            nv.HoVaTen,
+                            nv.DienThoai,
+                            nv.DiaChi,
+                            nv.TenDangNhap,
+                            nv.QuyenHan ? "Quản trị" : "Nhân viên" // Chuyển bool sang text
+                        );
+                    }
+
+                    using (XLWorkbook wb = new XLWorkbook())
+                    {
+                        var sheet = wb.Worksheets.Add(table, "NhanVien");
+                        sheet.Columns().AdjustToContents(); // Tự động căn chỉnh độ rộng cột
+                        wb.SaveAs(saveFileDialog.FileName);
+                        MessageBox.Show("Xuất dữ liệu thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi xuất file: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void btnNhap_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Title = "Chọn file Excel nhân viên";
+            openFileDialog.Filter = "Tập tin Excel|*.xls;*.xlsx";
+
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    using (XLWorkbook workbook = new XLWorkbook(openFileDialog.FileName))
+                    {
+                        IXLWorksheet worksheet = workbook.Worksheet(1);
+                        var rows = worksheet.RowsUsed().Skip(1); // Bỏ qua dòng tiêu đề
+
+                        int count = 0;
+                        foreach (var row in rows)
+                        {
+                            NhanVien nv = new NhanVien();
+                            // Giả sử thứ tự cột: Họ tên (1), Điện thoại (2), Địa chỉ (3), Tên DN (4), Quyền (5)
+                            nv.HoVaTen = row.Cell(1).Value.ToString();
+                            nv.DienThoai = row.Cell(2).Value.ToString();
+                            nv.DiaChi = row.Cell(3).Value.ToString();
+                            nv.TenDangNhap = row.Cell(4).Value.ToString();
+
+                            // Mật khẩu mặc định khi nhập file (ví dụ: 123456)
+                            nv.MatKhau = BC.HashPassword("123456");
+
+                            // Xử lý quyền hạn từ text trong Excel
+                            string quyen = row.Cell(5).Value.ToString().ToLower();
+                            nv.QuyenHan = (quyen == "quản trị" || quyen == "admin");
+
+                            context.NhanVien.Add(nv);
+                            count++;
+                        }
+
+                        context.SaveChanges();
+                        MessageBox.Show($"Đã nhập thành công {count} nhân viên.", "Thành công");
+                        frmNhanVien_Load(sender, e); // Tải lại danh sách lên giao diện
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi nhập file: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
     }
 }

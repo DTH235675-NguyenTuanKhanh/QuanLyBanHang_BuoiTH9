@@ -46,5 +46,17 @@ namespace QuanLyBanHang
             frmHoaDon f2 = new frmHoaDon();
             f2.ShowDialog();
         }
+
+        private void btnNhanVien_Click(object sender, EventArgs e)
+        {
+            frmNhanVien f2 = new frmNhanVien();
+            f2.ShowDialog();
+        }
+
+        private void btnKhachHang_Click(object sender, EventArgs e)
+        {
+            frmKhachHang f2 = new frmKhachHang();
+            f2.ShowDialog();
+        }
     }
 }

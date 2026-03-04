@@ -31,6 +31,13 @@
             components = new System.ComponentModel.Container();
             groupBox2 = new GroupBox();
             dataGridView = new DataGridView();
+            idDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            hoVaTenDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            dienThoaiDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            diaChiDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            tenDangNhapDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            matKhauDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            quyenHanDataGridViewCheckBoxColumn = new DataGridViewCheckBoxColumn();
             nhanVienBindingSource = new BindingSource(components);
             groupBox1 = new GroupBox();
             cboQuyenHan = new ComboBox();
@@ -54,13 +61,6 @@
             label2 = new Label();
             txtHoVaTen = new TextBox();
             label1 = new Label();
-            idDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            hoVaTenDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            dienThoaiDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            diaChiDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            tenDangNhapDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            matKhauDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            quyenHanDataGridViewCheckBoxColumn = new DataGridViewCheckBoxColumn();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nhanVienBindingSource).BeginInit();
@@ -98,6 +98,55 @@
             dataGridView.RowHeadersWidth = 51;
             dataGridView.Size = new Size(1129, 391);
             dataGridView.TabIndex = 0;
+            // 
+            // idDataGridViewTextBoxColumn
+            // 
+            idDataGridViewTextBoxColumn.DataPropertyName = "Id";
+            idDataGridViewTextBoxColumn.HeaderText = "Id";
+            idDataGridViewTextBoxColumn.MinimumWidth = 6;
+            idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
+            // 
+            // hoVaTenDataGridViewTextBoxColumn
+            // 
+            hoVaTenDataGridViewTextBoxColumn.DataPropertyName = "HoVaTen";
+            hoVaTenDataGridViewTextBoxColumn.HeaderText = "Họ và Tên";
+            hoVaTenDataGridViewTextBoxColumn.MinimumWidth = 6;
+            hoVaTenDataGridViewTextBoxColumn.Name = "hoVaTenDataGridViewTextBoxColumn";
+            // 
+            // dienThoaiDataGridViewTextBoxColumn
+            // 
+            dienThoaiDataGridViewTextBoxColumn.DataPropertyName = "DienThoai";
+            dienThoaiDataGridViewTextBoxColumn.HeaderText = "Điện Thoại";
+            dienThoaiDataGridViewTextBoxColumn.MinimumWidth = 6;
+            dienThoaiDataGridViewTextBoxColumn.Name = "dienThoaiDataGridViewTextBoxColumn";
+            // 
+            // diaChiDataGridViewTextBoxColumn
+            // 
+            diaChiDataGridViewTextBoxColumn.DataPropertyName = "DiaChi";
+            diaChiDataGridViewTextBoxColumn.HeaderText = "DiaChi";
+            diaChiDataGridViewTextBoxColumn.MinimumWidth = 6;
+            diaChiDataGridViewTextBoxColumn.Name = "diaChiDataGridViewTextBoxColumn";
+            // 
+            // tenDangNhapDataGridViewTextBoxColumn
+            // 
+            tenDangNhapDataGridViewTextBoxColumn.DataPropertyName = "TenDangNhap";
+            tenDangNhapDataGridViewTextBoxColumn.HeaderText = "TenDangNhap";
+            tenDangNhapDataGridViewTextBoxColumn.MinimumWidth = 6;
+            tenDangNhapDataGridViewTextBoxColumn.Name = "tenDangNhapDataGridViewTextBoxColumn";
+            // 
+            // matKhauDataGridViewTextBoxColumn
+            // 
+            matKhauDataGridViewTextBoxColumn.DataPropertyName = "MatKhau";
+            matKhauDataGridViewTextBoxColumn.HeaderText = "MatKhau";
+            matKhauDataGridViewTextBoxColumn.MinimumWidth = 6;
+            matKhauDataGridViewTextBoxColumn.Name = "matKhauDataGridViewTextBoxColumn";
+            // 
+            // quyenHanDataGridViewCheckBoxColumn
+            // 
+            quyenHanDataGridViewCheckBoxColumn.DataPropertyName = "QuyenHan";
+            quyenHanDataGridViewCheckBoxColumn.HeaderText = "QuyenHan";
+            quyenHanDataGridViewCheckBoxColumn.MinimumWidth = 6;
+            quyenHanDataGridViewCheckBoxColumn.Name = "quyenHanDataGridViewCheckBoxColumn";
             // 
             // nhanVienBindingSource
             // 
@@ -138,6 +187,7 @@
             // cboQuyenHan
             // 
             cboQuyenHan.FormattingEnabled = true;
+            cboQuyenHan.Items.AddRange(new object[] { "Quản lý", "Nhân viên" });
             cboQuyenHan.Location = new Point(512, 109);
             cboQuyenHan.Name = "cboQuyenHan";
             cboQuyenHan.Size = new Size(216, 28);
@@ -199,6 +249,7 @@
             btnXuat.TabIndex = 12;
             btnXuat.Text = "Xuất..";
             btnXuat.UseVisualStyleBackColor = true;
+            btnXuat.Click += btnXuat_Click;
             // 
             // btnNhap
             // 
@@ -209,6 +260,7 @@
             btnNhap.TabIndex = 11;
             btnNhap.Text = "Nhập..";
             btnNhap.UseVisualStyleBackColor = true;
+            btnNhap.Click += btnNhap_Click;
             // 
             // btnTimKiem
             // 
@@ -340,55 +392,6 @@
             label1.Size = new Size(98, 28);
             label1.TabIndex = 0;
             label1.Text = "Họ Và Tên";
-            // 
-            // idDataGridViewTextBoxColumn
-            // 
-            idDataGridViewTextBoxColumn.DataPropertyName = "Id";
-            idDataGridViewTextBoxColumn.HeaderText = "Id";
-            idDataGridViewTextBoxColumn.MinimumWidth = 6;
-            idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
-            // 
-            // hoVaTenDataGridViewTextBoxColumn
-            // 
-            hoVaTenDataGridViewTextBoxColumn.DataPropertyName = "HoVaTen";
-            hoVaTenDataGridViewTextBoxColumn.HeaderText = "Họ và Tên";
-            hoVaTenDataGridViewTextBoxColumn.MinimumWidth = 6;
-            hoVaTenDataGridViewTextBoxColumn.Name = "hoVaTenDataGridViewTextBoxColumn";
-            // 
-            // dienThoaiDataGridViewTextBoxColumn
-            // 
-            dienThoaiDataGridViewTextBoxColumn.DataPropertyName = "DienThoai";
-            dienThoaiDataGridViewTextBoxColumn.HeaderText = "Điện Thoại";
-            dienThoaiDataGridViewTextBoxColumn.MinimumWidth = 6;
-            dienThoaiDataGridViewTextBoxColumn.Name = "dienThoaiDataGridViewTextBoxColumn";
-            // 
-            // diaChiDataGridViewTextBoxColumn
-            // 
-            diaChiDataGridViewTextBoxColumn.DataPropertyName = "DiaChi";
-            diaChiDataGridViewTextBoxColumn.HeaderText = "DiaChi";
-            diaChiDataGridViewTextBoxColumn.MinimumWidth = 6;
-            diaChiDataGridViewTextBoxColumn.Name = "diaChiDataGridViewTextBoxColumn";
-            // 
-            // tenDangNhapDataGridViewTextBoxColumn
-            // 
-            tenDangNhapDataGridViewTextBoxColumn.DataPropertyName = "TenDangNhap";
-            tenDangNhapDataGridViewTextBoxColumn.HeaderText = "TenDangNhap";
-            tenDangNhapDataGridViewTextBoxColumn.MinimumWidth = 6;
-            tenDangNhapDataGridViewTextBoxColumn.Name = "tenDangNhapDataGridViewTextBoxColumn";
-            // 
-            // matKhauDataGridViewTextBoxColumn
-            // 
-            matKhauDataGridViewTextBoxColumn.DataPropertyName = "MatKhau";
-            matKhauDataGridViewTextBoxColumn.HeaderText = "MatKhau";
-            matKhauDataGridViewTextBoxColumn.MinimumWidth = 6;
-            matKhauDataGridViewTextBoxColumn.Name = "matKhauDataGridViewTextBoxColumn";
-            // 
-            // quyenHanDataGridViewCheckBoxColumn
-            // 
-            quyenHanDataGridViewCheckBoxColumn.DataPropertyName = "QuyenHan";
-            quyenHanDataGridViewCheckBoxColumn.HeaderText = "QuyenHan";
-            quyenHanDataGridViewCheckBoxColumn.MinimumWidth = 6;
-            quyenHanDataGridViewCheckBoxColumn.Name = "quyenHanDataGridViewCheckBoxColumn";
             // 
             // frmNhanVien
             // 

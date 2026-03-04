@@ -31,7 +31,12 @@
             components = new System.ComponentModel.Container();
             groupBox1 = new GroupBox();
             dataGridView = new DataGridView();
+            idDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            tenHangSanXuatDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            hangSanXuatBindingSource = new BindingSource(components);
             grbSp = new GroupBox();
+            btnXuat = new Button();
+            btnNhap = new Button();
             btnThoat = new Button();
             btnHuyBo = new Button();
             btnLuu = new Button();
@@ -40,13 +45,10 @@
             btnThem = new Button();
             txtTenHangSanXuat = new TextBox();
             label1 = new Label();
-            hangSanXuatBindingSource = new BindingSource(components);
-            idDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            tenHangSanXuatDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
-            grbSp.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)hangSanXuatBindingSource).BeginInit();
+            grbSp.SuspendLayout();
             SuspendLayout();
             // 
             // groupBox1
@@ -79,8 +81,28 @@
             dataGridView.TabIndex = 0;
             dataGridView.CellContentClick += dataGridView_CellContentClick;
             // 
+            // idDataGridViewTextBoxColumn
+            // 
+            idDataGridViewTextBoxColumn.DataPropertyName = "Id";
+            idDataGridViewTextBoxColumn.HeaderText = "Id";
+            idDataGridViewTextBoxColumn.MinimumWidth = 6;
+            idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
+            // 
+            // tenHangSanXuatDataGridViewTextBoxColumn
+            // 
+            tenHangSanXuatDataGridViewTextBoxColumn.DataPropertyName = "TenHangSanXuat";
+            tenHangSanXuatDataGridViewTextBoxColumn.HeaderText = "TenHangSanXuat";
+            tenHangSanXuatDataGridViewTextBoxColumn.MinimumWidth = 6;
+            tenHangSanXuatDataGridViewTextBoxColumn.Name = "tenHangSanXuatDataGridViewTextBoxColumn";
+            // 
+            // hangSanXuatBindingSource
+            // 
+            hangSanXuatBindingSource.DataSource = typeof(Data.HangSanXuat);
+            // 
             // grbSp
             // 
+            grbSp.Controls.Add(btnXuat);
+            grbSp.Controls.Add(btnNhap);
             grbSp.Controls.Add(btnThoat);
             grbSp.Controls.Add(btnHuyBo);
             grbSp.Controls.Add(btnLuu);
@@ -98,9 +120,31 @@
             grbSp.TabStop = false;
             grbSp.Text = "Thông tin hãng sản xuất";
             // 
+            // btnXuat
+            // 
+            btnXuat.Location = new Point(828, 107);
+            btnXuat.Margin = new Padding(3, 4, 3, 4);
+            btnXuat.Name = "btnXuat";
+            btnXuat.Size = new Size(86, 31);
+            btnXuat.TabIndex = 11;
+            btnXuat.Text = "Xuất";
+            btnXuat.UseVisualStyleBackColor = true;
+            btnXuat.Click += btnXuat_Click;
+            // 
+            // btnNhap
+            // 
+            btnNhap.Location = new Point(718, 107);
+            btnNhap.Margin = new Padding(3, 4, 3, 4);
+            btnNhap.Name = "btnNhap";
+            btnNhap.Size = new Size(86, 31);
+            btnNhap.TabIndex = 10;
+            btnNhap.Text = "Nhập";
+            btnNhap.UseVisualStyleBackColor = true;
+            btnNhap.Click += btnNhap_Click;
+            // 
             // btnThoat
             // 
-            btnThoat.Location = new Point(778, 109);
+            btnThoat.Location = new Point(611, 107);
             btnThoat.Margin = new Padding(3, 4, 3, 4);
             btnThoat.Name = "btnThoat";
             btnThoat.Size = new Size(86, 31);
@@ -111,7 +155,7 @@
             // 
             // btnHuyBo
             // 
-            btnHuyBo.Location = new Point(666, 109);
+            btnHuyBo.Location = new Point(499, 107);
             btnHuyBo.Margin = new Padding(3, 4, 3, 4);
             btnHuyBo.Name = "btnHuyBo";
             btnHuyBo.Size = new Size(86, 31);
@@ -123,7 +167,7 @@
             // btnLuu
             // 
             btnLuu.ForeColor = Color.DodgerBlue;
-            btnLuu.Location = new Point(557, 109);
+            btnLuu.Location = new Point(390, 107);
             btnLuu.Margin = new Padding(3, 4, 3, 4);
             btnLuu.Name = "btnLuu";
             btnLuu.Size = new Size(86, 31);
@@ -135,7 +179,7 @@
             // btnXoa
             // 
             btnXoa.ForeColor = Color.Red;
-            btnXoa.Location = new Point(451, 109);
+            btnXoa.Location = new Point(284, 107);
             btnXoa.Margin = new Padding(3, 4, 3, 4);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(86, 31);
@@ -146,7 +190,7 @@
             // 
             // btnSua
             // 
-            btnSua.Location = new Point(345, 109);
+            btnSua.Location = new Point(178, 107);
             btnSua.Margin = new Padding(3, 4, 3, 4);
             btnSua.Name = "btnSua";
             btnSua.Size = new Size(86, 31);
@@ -157,7 +201,7 @@
             // 
             // btnThem
             // 
-            btnThem.Location = new Point(241, 109);
+            btnThem.Location = new Point(74, 107);
             btnThem.Margin = new Padding(3, 4, 3, 4);
             btnThem.Name = "btnThem";
             btnThem.Size = new Size(86, 31);
@@ -185,24 +229,6 @@
             label1.TabIndex = 0;
             label1.Text = "Tên hãng sản xuất(*):";
             // 
-            // hangSanXuatBindingSource
-            // 
-            hangSanXuatBindingSource.DataSource = typeof(Data.HangSanXuat);
-            // 
-            // idDataGridViewTextBoxColumn
-            // 
-            idDataGridViewTextBoxColumn.DataPropertyName = "Id";
-            idDataGridViewTextBoxColumn.HeaderText = "Id";
-            idDataGridViewTextBoxColumn.MinimumWidth = 6;
-            idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
-            // 
-            // tenHangSanXuatDataGridViewTextBoxColumn
-            // 
-            tenHangSanXuatDataGridViewTextBoxColumn.DataPropertyName = "TenHangSanXuat";
-            tenHangSanXuatDataGridViewTextBoxColumn.HeaderText = "TenHangSanXuat";
-            tenHangSanXuatDataGridViewTextBoxColumn.MinimumWidth = 6;
-            tenHangSanXuatDataGridViewTextBoxColumn.Name = "tenHangSanXuatDataGridViewTextBoxColumn";
-            // 
             // frmHangSanXuat
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -215,9 +241,9 @@
             Load += frmHangSanXuat_Load;
             groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView).EndInit();
+            ((System.ComponentModel.ISupportInitialize)hangSanXuatBindingSource).EndInit();
             grbSp.ResumeLayout(false);
             grbSp.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)hangSanXuatBindingSource).EndInit();
             ResumeLayout(false);
         }
 
@@ -237,5 +263,7 @@
         private BindingSource hangSanXuatBindingSource;
         private DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
         private DataGridViewTextBoxColumn tenHangSanXuatDataGridViewTextBoxColumn;
+        private Button btnXuat;
+        private Button btnNhap;
     }
 }

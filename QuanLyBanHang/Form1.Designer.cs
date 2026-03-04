@@ -32,6 +32,8 @@
             btnHangSX = new Button();
             btnSanPham = new Button();
             btnHoaDon = new Button();
+            btnKhachHang = new Button();
+            btnNhanVien = new Button();
             SuspendLayout();
             // 
             // btnlsp
@@ -78,11 +80,35 @@
             btnHoaDon.UseVisualStyleBackColor = true;
             btnHoaDon.Click += btnHoaDon_Click;
             // 
+            // btnKhachHang
+            // 
+            btnKhachHang.Location = new Point(423, 386);
+            btnKhachHang.Margin = new Padding(3, 4, 3, 4);
+            btnKhachHang.Name = "btnKhachHang";
+            btnKhachHang.Size = new Size(197, 76);
+            btnKhachHang.TabIndex = 4;
+            btnKhachHang.Text = "Khách Hàng";
+            btnKhachHang.UseVisualStyleBackColor = true;
+            btnKhachHang.Click += btnKhachHang_Click;
+            // 
+            // btnNhanVien
+            // 
+            btnNhanVien.Location = new Point(120, 386);
+            btnNhanVien.Margin = new Padding(3, 4, 3, 4);
+            btnNhanVien.Name = "btnNhanVien";
+            btnNhanVien.Size = new Size(197, 76);
+            btnNhanVien.TabIndex = 5;
+            btnNhanVien.Text = "Nhân Viên";
+            btnNhanVien.UseVisualStyleBackColor = true;
+            btnNhanVien.Click += btnNhanVien_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(914, 600);
+            Controls.Add(btnNhanVien);
+            Controls.Add(btnKhachHang);
             Controls.Add(btnHoaDon);
             Controls.Add(btnSanPham);
             Controls.Add(btnHangSX);
@@ -100,5 +126,7 @@
         private Button btnHangSX;
         private Button btnSanPham;
         private Button btnHoaDon;
+        private Button btnKhachHang;
+        private Button btnNhanVien;
     }
 }

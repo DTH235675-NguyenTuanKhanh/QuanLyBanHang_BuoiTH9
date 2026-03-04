@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             groupBox1 = new GroupBox();
             btnXuat = new Button();
             btnNhap = new Button();
@@ -46,13 +47,15 @@
             label1 = new Label();
             groupBox2 = new GroupBox();
             dataGridView = new DataGridView();
-            ID = new DataGridViewTextBoxColumn();
-            HoVaTen = new DataGridViewTextBoxColumn();
-            DienThoai = new DataGridViewTextBoxColumn();
-            DiaChi = new DataGridViewTextBoxColumn();
+            khachHangBindingSource = new BindingSource(components);
+            iDDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            hoVaTenDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            dienThoaiDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            diaChiDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)khachHangBindingSource).BeginInit();
             SuspendLayout();
             // 
             // groupBox1
@@ -90,6 +93,7 @@
             btnXuat.TabIndex = 12;
             btnXuat.Text = "Xuất..";
             btnXuat.UseVisualStyleBackColor = true;
+            btnXuat.Click += btnXuat_Click;
             // 
             // btnNhap
             // 
@@ -100,6 +104,7 @@
             btnNhap.TabIndex = 11;
             btnNhap.Text = "Nhập..";
             btnNhap.UseVisualStyleBackColor = true;
+            btnNhap.Click += btnNhap_Click;
             // 
             // btnTimKiem
             // 
@@ -243,7 +248,7 @@
             groupBox2.Size = new Size(1071, 419);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
-            groupBox2.Text = "groupBox2";
+            groupBox2.Text = "Danh sách khách hàng";
             // 
             // dataGridView
             // 
@@ -251,9 +256,11 @@
             dataGridView.AllowUserToDeleteRows = false;
             dataGridView.AllowUserToResizeColumns = false;
             dataGridView.AllowUserToResizeRows = false;
+            dataGridView.AutoGenerateColumns = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, HoVaTen, DienThoai, DiaChi });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { iDDataGridViewTextBoxColumn, hoVaTenDataGridViewTextBoxColumn, dienThoaiDataGridViewTextBoxColumn, diaChiDataGridViewTextBoxColumn });
+            dataGridView.DataSource = khachHangBindingSource;
             dataGridView.Dock = DockStyle.Fill;
             dataGridView.Location = new Point(3, 24);
             dataGridView.Margin = new Padding(3, 4, 3, 4);
@@ -263,29 +270,37 @@
             dataGridView.Size = new Size(1065, 391);
             dataGridView.TabIndex = 0;
             // 
-            // ID
+            // khachHangBindingSource
             // 
-            ID.HeaderText = "ID";
-            ID.MinimumWidth = 6;
-            ID.Name = "ID";
+            khachHangBindingSource.DataSource = typeof(Data.KhachHang);
             // 
-            // HoVaTen
+            // iDDataGridViewTextBoxColumn
             // 
-            HoVaTen.HeaderText = "Họ và tên";
-            HoVaTen.MinimumWidth = 6;
-            HoVaTen.Name = "HoVaTen";
+            iDDataGridViewTextBoxColumn.DataPropertyName = "ID";
+            iDDataGridViewTextBoxColumn.HeaderText = "ID";
+            iDDataGridViewTextBoxColumn.MinimumWidth = 6;
+            iDDataGridViewTextBoxColumn.Name = "iDDataGridViewTextBoxColumn";
             // 
-            // DienThoai
+            // hoVaTenDataGridViewTextBoxColumn
             // 
-            DienThoai.HeaderText = "Điện thoại";
-            DienThoai.MinimumWidth = 6;
-            DienThoai.Name = "DienThoai";
+            hoVaTenDataGridViewTextBoxColumn.DataPropertyName = "HoVaTen";
+            hoVaTenDataGridViewTextBoxColumn.HeaderText = "Họ và Tên";
+            hoVaTenDataGridViewTextBoxColumn.MinimumWidth = 6;
+            hoVaTenDataGridViewTextBoxColumn.Name = "hoVaTenDataGridViewTextBoxColumn";
             // 
-            // DiaChi
+            // dienThoaiDataGridViewTextBoxColumn
             // 
-            DiaChi.HeaderText = "Địa chỉ";
-            DiaChi.MinimumWidth = 6;
-            DiaChi.Name = "DiaChi";
+            dienThoaiDataGridViewTextBoxColumn.DataPropertyName = "DienThoai";
+            dienThoaiDataGridViewTextBoxColumn.HeaderText = "Điện thoại";
+            dienThoaiDataGridViewTextBoxColumn.MinimumWidth = 6;
+            dienThoaiDataGridViewTextBoxColumn.Name = "dienThoaiDataGridViewTextBoxColumn";
+            // 
+            // diaChiDataGridViewTextBoxColumn
+            // 
+            diaChiDataGridViewTextBoxColumn.DataPropertyName = "DiaChi";
+            diaChiDataGridViewTextBoxColumn.HeaderText = "Địa chỉ";
+            diaChiDataGridViewTextBoxColumn.MinimumWidth = 6;
+            diaChiDataGridViewTextBoxColumn.Name = "diaChiDataGridViewTextBoxColumn";
             // 
             // frmKhachHang
             // 
@@ -302,6 +317,7 @@
             groupBox1.PerformLayout();
             groupBox2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView).EndInit();
+            ((System.ComponentModel.ISupportInitialize)khachHangBindingSource).EndInit();
             ResumeLayout(false);
         }
 
@@ -325,9 +341,10 @@
         private Button btnThem;
         private GroupBox groupBox2;
         private DataGridView dataGridView;
-        private DataGridViewTextBoxColumn ID;
-        private DataGridViewTextBoxColumn HoVaTen;
-        private DataGridViewTextBoxColumn DienThoai;
-        private DataGridViewTextBoxColumn DiaChi;
+        private DataGridViewTextBoxColumn iDDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn hoVaTenDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn dienThoaiDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn diaChiDataGridViewTextBoxColumn;
+        private BindingSource khachHangBindingSource;
     }
 }

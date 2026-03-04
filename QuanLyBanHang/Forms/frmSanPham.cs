@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using ClosedXML.Excel;
+using Microsoft.EntityFrameworkCore;
 using QuanLyBanHang.Data;
 using System;
 using System.Collections.Generic;
@@ -328,6 +329,105 @@ DialogResult.Yes)
         private void btnThoat_Click(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+
+        private void btnXuat_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Title = "Xuất danh sách sản phẩm ra Excel";
+            saveFileDialog.Filter = "Tập tin Excel|*.xlsx";
+            saveFileDialog.FileName = "DanhSachSanPham_" + DateTime.Now.ToString("dd_MM_yyyy") + ".xlsx";
+
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    DataTable table = new DataTable();
+                    table.Columns.Add("ID", typeof(int));
+                    table.Columns.Add("TenSanPham", typeof(string));
+                    table.Columns.Add("DonGia", typeof(decimal));
+                    table.Columns.Add("SoLuong", typeof(int));
+                    table.Columns.Add("LoaiSanPham", typeof(string));
+                    table.Columns.Add("HangSanXuat", typeof(string));
+
+                    // Lấy dữ liệu kèm theo các bảng liên kết
+                    var danhSach = context.SanPham.Select(p => new
+                    {
+                        p.ID,
+                        p.TenSanPham,
+                        p.DonGia,
+                        p.SoLuong,
+                        TenLoai = p.LoaiSanPham.TenLoai,
+                        TenHang = p.HangSanXuat.TenHangSanXuat
+                    }).ToList();
+
+                    foreach (var p in danhSach)
+                    {
+                        table.Rows.Add(p.ID, p.TenSanPham, p.DonGia, p.SoLuong, p.TenLoai, p.TenHang);
+                    }
+
+                    using (XLWorkbook wb = new XLWorkbook())
+                    {
+                        var sheet = wb.Worksheets.Add(table, "SanPham");
+                        sheet.Columns().AdjustToContents();
+                        wb.SaveAs(saveFileDialog.FileName);
+                        MessageBox.Show("Xuất dữ liệu sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi xuất file: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void btnNhap_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Title = "Chọn file Excel sản phẩm";
+            openFileDialog.Filter = "Tập tin Excel|*.xls;*.xlsx";
+
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    using (XLWorkbook workbook = new XLWorkbook(openFileDialog.FileName))
+                    {
+                        IXLWorksheet worksheet = workbook.Worksheet(1);
+                        var rows = worksheet.RowsUsed().Skip(1); // Bỏ qua tiêu đề
+
+                        int count = 0;
+                        foreach (var row in rows)
+                        {
+                            SanPham sp = new SanPham();
+                            sp.TenSanPham = row.Cell(1).Value.ToString();
+                            sp.DonGia = int.Parse(row.Cell(2).Value.ToString());
+                            sp.SoLuong = int.Parse(row.Cell(3).Value.ToString());
+
+                            // Tìm ID Loại sản phẩm theo tên
+                            string tenLoai = row.Cell(4).Value.ToString();
+                            var loai = context.LoaiSanPham.FirstOrDefault(l => l.TenLoai == tenLoai);
+                            if (loai != null) sp.LoaiSanPhamID = loai.ID;
+
+                            // Tìm ID Hãng sản xuất theo tên
+                            string tenHang = row.Cell(5).Value.ToString();
+                            var hang = context.HangSanXuat.FirstOrDefault(h => h.TenHangSanXuat == tenHang);
+                            if (hang != null) sp.HangSanXuatID = hang.Id;
+
+                            context.SanPham.Add(sp);
+                            count++;
+                        }
+
+                        context.SaveChanges();
+                        MessageBox.Show($"Đã nhập thành công {count} sản phẩm.", "Thành công");
+                        frmSanPham_Load(sender, e); // Load lại DataGridView
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi nhập file: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
     }
 }
