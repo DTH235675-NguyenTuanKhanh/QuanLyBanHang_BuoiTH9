@@ -124,10 +124,10 @@
             // txtTenLoai
             // 
             txtTenLoai.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            txtTenLoai.Location = new Point(241, 36);
+            txtTenLoai.Location = new Point(256, 36);
             txtTenLoai.Margin = new Padding(3, 4, 3, 4);
             txtTenLoai.Name = "txtTenLoai";
-            txtTenLoai.Size = new Size(623, 39);
+            txtTenLoai.Size = new Size(608, 39);
             txtTenLoai.TabIndex = 1;
             // 
             // label1
