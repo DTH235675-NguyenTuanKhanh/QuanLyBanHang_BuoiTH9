@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore.ChangeTracking;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace QuanLyBanHang.Data
 {
@@ -17,6 +18,7 @@ namespace QuanLyBanHang.Data
 
     public class DanhSachHoaDon
     {
+        [NotMapped]
         public int ID { get; set; }
         public int NhanVienID { get; set; }
         public string HoVaTenNhanVien { get; set; } 

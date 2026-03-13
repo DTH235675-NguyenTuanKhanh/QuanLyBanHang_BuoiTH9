@@ -31,12 +31,6 @@
             components = new System.ComponentModel.Container();
             groupBox1 = new GroupBox();
             dataGridView = new DataGridView();
-            iDDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            ngayLapDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            khachHangDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            nhanVienDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            TongTien = new DataGridViewTextBoxColumn();
-            XemChiTiet = new DataGridViewLinkColumn();
             hoaDonBindingSource = new BindingSource(components);
             hoaDonChiTietBindingSource = new BindingSource(components);
             hoaDonChiTietBindingSource1 = new BindingSource(components);
@@ -48,6 +42,12 @@
             btnLapHoaDon = new Button();
             btnInHoaDon = new Button();
             btnNhap = new Button();
+            colID = new DataGridViewTextBoxColumn();
+            ngayLapDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            khachHangDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            nhanVienDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            TongTien = new DataGridViewTextBoxColumn();
+            XemChiTiet = new DataGridViewLinkColumn();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             ((System.ComponentModel.ISupportInitialize)hoaDonBindingSource).BeginInit();
@@ -71,55 +71,13 @@
             dataGridView.AutoGenerateColumns = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { iDDataGridViewTextBoxColumn, ngayLapDataGridViewTextBoxColumn, khachHangDataGridViewTextBoxColumn, nhanVienDataGridViewTextBoxColumn, TongTien, XemChiTiet });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { colID, ngayLapDataGridViewTextBoxColumn, khachHangDataGridViewTextBoxColumn, nhanVienDataGridViewTextBoxColumn, TongTien, XemChiTiet });
             dataGridView.DataSource = hoaDonBindingSource;
             dataGridView.Location = new Point(6, 26);
             dataGridView.Name = "dataGridView";
             dataGridView.RowHeadersWidth = 51;
             dataGridView.Size = new Size(1272, 295);
             dataGridView.TabIndex = 0;
-            // 
-            // iDDataGridViewTextBoxColumn
-            // 
-            iDDataGridViewTextBoxColumn.DataPropertyName = "ID";
-            iDDataGridViewTextBoxColumn.HeaderText = "ID";
-            iDDataGridViewTextBoxColumn.MinimumWidth = 6;
-            iDDataGridViewTextBoxColumn.Name = "iDDataGridViewTextBoxColumn";
-            // 
-            // ngayLapDataGridViewTextBoxColumn
-            // 
-            ngayLapDataGridViewTextBoxColumn.DataPropertyName = "NgayLap";
-            ngayLapDataGridViewTextBoxColumn.HeaderText = "Ngày Lập";
-            ngayLapDataGridViewTextBoxColumn.MinimumWidth = 6;
-            ngayLapDataGridViewTextBoxColumn.Name = "ngayLapDataGridViewTextBoxColumn";
-            // 
-            // khachHangDataGridViewTextBoxColumn
-            // 
-            khachHangDataGridViewTextBoxColumn.DataPropertyName = "KhachHang";
-            khachHangDataGridViewTextBoxColumn.HeaderText = "Khách Hàng";
-            khachHangDataGridViewTextBoxColumn.MinimumWidth = 6;
-            khachHangDataGridViewTextBoxColumn.Name = "khachHangDataGridViewTextBoxColumn";
-            // 
-            // nhanVienDataGridViewTextBoxColumn
-            // 
-            nhanVienDataGridViewTextBoxColumn.DataPropertyName = "NhanVien";
-            nhanVienDataGridViewTextBoxColumn.HeaderText = "Nhân Viên";
-            nhanVienDataGridViewTextBoxColumn.MinimumWidth = 6;
-            nhanVienDataGridViewTextBoxColumn.Name = "nhanVienDataGridViewTextBoxColumn";
-            // 
-            // TongTien
-            // 
-            TongTien.DataPropertyName = "TongTien";
-            TongTien.HeaderText = "Tổng Tiền";
-            TongTien.MinimumWidth = 6;
-            TongTien.Name = "TongTien";
-            // 
-            // XemChiTiet
-            // 
-            XemChiTiet.DataPropertyName = "XemChiTiet";
-            XemChiTiet.HeaderText = "Xem Chi Tiết";
-            XemChiTiet.MinimumWidth = 6;
-            XemChiTiet.Name = "XemChiTiet";
             // 
             // hoaDonBindingSource
             // 
@@ -242,6 +200,49 @@
             btnNhap.UseVisualStyleBackColor = true;
             btnNhap.Click += btnNhap_Click;
             // 
+            // colID
+            // 
+            colID.DataPropertyName = "ID";
+            colID.HeaderText = "ID";
+            colID.MinimumWidth = 6;
+            colID.Name = "colID";
+            // 
+            // ngayLapDataGridViewTextBoxColumn
+            // 
+            ngayLapDataGridViewTextBoxColumn.DataPropertyName = "NgayLap";
+            ngayLapDataGridViewTextBoxColumn.HeaderText = "Ngày Lập";
+            ngayLapDataGridViewTextBoxColumn.MinimumWidth = 6;
+            ngayLapDataGridViewTextBoxColumn.Name = "ngayLapDataGridViewTextBoxColumn";
+            // 
+            // khachHangDataGridViewTextBoxColumn
+            // 
+            khachHangDataGridViewTextBoxColumn.DataPropertyName = "HoVaTenKhachHang";
+            khachHangDataGridViewTextBoxColumn.HeaderText = "Khách Hàng";
+            khachHangDataGridViewTextBoxColumn.MinimumWidth = 6;
+            khachHangDataGridViewTextBoxColumn.Name = "khachHangDataGridViewTextBoxColumn";
+            // 
+            // nhanVienDataGridViewTextBoxColumn
+            // 
+            nhanVienDataGridViewTextBoxColumn.DataPropertyName = "HoVaTenNhanVien";
+            nhanVienDataGridViewTextBoxColumn.HeaderText = "Nhân Viên";
+            nhanVienDataGridViewTextBoxColumn.MinimumWidth = 6;
+            nhanVienDataGridViewTextBoxColumn.Name = "nhanVienDataGridViewTextBoxColumn";
+            // 
+            // TongTien
+            // 
+            TongTien.DataPropertyName = "TongTienHoaDon";
+            TongTien.HeaderText = "Tổng Tiền";
+            TongTien.MinimumWidth = 6;
+            TongTien.Name = "TongTien";
+            TongTien.ReadOnly = true;
+            // 
+            // XemChiTiet
+            // 
+            XemChiTiet.DataPropertyName = "XemChiTiet";
+            XemChiTiet.HeaderText = "Xem Chi Tiết";
+            XemChiTiet.MinimumWidth = 6;
+            XemChiTiet.Name = "XemChiTiet";
+            // 
             // frmHoaDon
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -275,12 +276,6 @@
         private BindingSource hoaDonBindingSource;
         private BindingSource hoaDonChiTietBindingSource;
         private BindingSource hoaDonChiTietBindingSource1;
-        private DataGridViewTextBoxColumn iDDataGridViewTextBoxColumn;
-        private DataGridViewTextBoxColumn ngayLapDataGridViewTextBoxColumn;
-        private DataGridViewTextBoxColumn khachHangDataGridViewTextBoxColumn;
-        private DataGridViewTextBoxColumn nhanVienDataGridViewTextBoxColumn;
-        private DataGridViewTextBoxColumn TongTien;
-        private DataGridViewLinkColumn XemChiTiet;
         private Button btnThoat;
         private Button btnXuat;
         private Button btnTimKiem;
@@ -289,5 +284,11 @@
         private Button btnLapHoaDon;
         private Button btnInHoaDon;
         private Button btnNhap;
+        private DataGridViewTextBoxColumn colID;
+        private DataGridViewTextBoxColumn ngayLapDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn khachHangDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn nhanVienDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn TongTien;
+        private DataGridViewLinkColumn XemChiTiet;
     }
 }

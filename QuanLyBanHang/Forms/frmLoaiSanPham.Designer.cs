@@ -38,14 +38,14 @@
             txtTenLoai = new TextBox();
             label1 = new Label();
             dataGridView = new DataGridView();
-            iDDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            tenLoaiDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
             loaiSanPhamBindingSource = new BindingSource(components);
             groupBox1 = new GroupBox();
             grbSp = new GroupBox();
             btnXuat = new Button();
             btnNhap = new Button();
             khoiTaoCSDLBindingSource = new BindingSource(components);
+            colID = new DataGridViewTextBoxColumn();
+            tenLoaiDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             ((System.ComponentModel.ISupportInitialize)loaiSanPhamBindingSource).BeginInit();
             groupBox1.SuspendLayout();
@@ -147,7 +147,7 @@
             dataGridView.AutoGenerateColumns = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { iDDataGridViewTextBoxColumn, tenLoaiDataGridViewTextBoxColumn });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { colID, tenLoaiDataGridViewTextBoxColumn });
             dataGridView.DataSource = loaiSanPhamBindingSource;
             dataGridView.Dock = DockStyle.Fill;
             dataGridView.Location = new Point(3, 24);
@@ -156,20 +156,6 @@
             dataGridView.RowHeadersWidth = 51;
             dataGridView.Size = new Size(875, 353);
             dataGridView.TabIndex = 0;
-            // 
-            // iDDataGridViewTextBoxColumn
-            // 
-            iDDataGridViewTextBoxColumn.DataPropertyName = "ID";
-            iDDataGridViewTextBoxColumn.HeaderText = "ID";
-            iDDataGridViewTextBoxColumn.MinimumWidth = 6;
-            iDDataGridViewTextBoxColumn.Name = "iDDataGridViewTextBoxColumn";
-            // 
-            // tenLoaiDataGridViewTextBoxColumn
-            // 
-            tenLoaiDataGridViewTextBoxColumn.DataPropertyName = "TenLoai";
-            tenLoaiDataGridViewTextBoxColumn.HeaderText = "TenLoai";
-            tenLoaiDataGridViewTextBoxColumn.MinimumWidth = 6;
-            tenLoaiDataGridViewTextBoxColumn.Name = "tenLoaiDataGridViewTextBoxColumn";
             // 
             // loaiSanPhamBindingSource
             // 
@@ -234,6 +220,20 @@
             // 
             khoiTaoCSDLBindingSource.DataSource = typeof(Migrations.KhoiTaoCSDL);
             // 
+            // colID
+            // 
+            colID.DataPropertyName = "ID";
+            colID.HeaderText = "ID";
+            colID.MinimumWidth = 6;
+            colID.Name = "colID";
+            // 
+            // tenLoaiDataGridViewTextBoxColumn
+            // 
+            tenLoaiDataGridViewTextBoxColumn.DataPropertyName = "TenLoai";
+            tenLoaiDataGridViewTextBoxColumn.HeaderText = "TenLoai";
+            tenLoaiDataGridViewTextBoxColumn.MinimumWidth = 6;
+            tenLoaiDataGridViewTextBoxColumn.Name = "tenLoaiDataGridViewTextBoxColumn";
+            // 
             // frmLoaiSanPham
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -267,11 +267,11 @@
         private DataGridView dataGridView;
         private GroupBox groupBox1;
         private GroupBox grbSp;
-        private DataGridViewTextBoxColumn iDDataGridViewTextBoxColumn;
-        private DataGridViewTextBoxColumn tenLoaiDataGridViewTextBoxColumn;
         private BindingSource loaiSanPhamBindingSource;
         private BindingSource khoiTaoCSDLBindingSource;
         private Button btnXuat;
         private Button btnNhap;
+        private DataGridViewTextBoxColumn colID;
+        private DataGridViewTextBoxColumn tenLoaiDataGridViewTextBoxColumn;
     }
 }

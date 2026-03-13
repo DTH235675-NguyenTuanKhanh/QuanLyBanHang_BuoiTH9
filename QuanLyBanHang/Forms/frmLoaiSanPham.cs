@@ -53,7 +53,7 @@ namespace QuanLyBanHang.Forms
         {
             xuLyThem = false;
             BatTatChucNang(true);
-            id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value.ToString());
+            id = Convert.ToInt32(dataGridView.CurrentRow.Cells["colID"].Value.ToString());
         }
 
         private void btnLuu_Click(object sender, EventArgs e)
@@ -95,7 +95,7 @@ namespace QuanLyBanHang.Forms
 
             if (MessageBox.Show("Xác nhận xóa loại sản phẩm?", "Xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value.ToString());
+                id = Convert.ToInt32(dataGridView.CurrentRow.Cells["colID"].Value.ToString());
                 LoaiSanPham lsp = context.LoaiSanPham.Find(id);
                 if (lsp != null)
                 {

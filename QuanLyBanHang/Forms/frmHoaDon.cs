@@ -32,6 +32,7 @@ namespace QuanLyBanHang.Forms
             {
                 chiTiet.ShowDialog();
             }
+            Close();
         }
 
         private void frmHoaDon_Load(object sender, EventArgs e)
@@ -56,10 +57,21 @@ namespace QuanLyBanHang.Forms
 
         private void btnSua_Click(object sender, EventArgs e)
         {
-            id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value.ToString());
-            using (frmHoaDonChiTiet chiTiet = new frmHoaDonChiTiet())
+            // 1. Kiểm tra xem có dòng nào đang được chọn không
+            if (dataGridView.CurrentRow != null)
             {
-                chiTiet.ShowDialog();
+                // 2. Lấy giá trị ID (nên dùng TryParse hoặc kiểm tra Value != null)
+                var cellValue = dataGridView.CurrentRow.Cells["colID"].Value;
+
+                if (cellValue != null)
+                {
+                    id = Convert.ToInt32(cellValue.ToString());
+
+                    using (frmHoaDonChiTiet chiTiet = new frmHoaDonChiTiet())
+                    {
+                        chiTiet.ShowDialog();
+                    }
+                }
             }
         }
 
@@ -67,7 +79,7 @@ namespace QuanLyBanHang.Forms
         {
             if (MessageBox.Show("Xác nhận xóa?", "Xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value.ToString());
+                id = Convert.ToInt32(dataGridView.CurrentRow.Cells["colID"].Value.ToString());
                 HoaDon hd = context.HoaDon.Find(id);
                 if (hd != null)
                 {
@@ -92,7 +104,7 @@ namespace QuanLyBanHang.Forms
                     if (dt != null)
                     {
                         // Lọc chính xác theo cột ID
-                        dt.DefaultView.RowFilter = string.Format("ID = {0}", id);
+                        dt.DefaultView.RowFilter = string.Format("colID = {0}", id);
 
                         // Thông báo nếu không thấy
                         if (dataGridView.Rows.Count == 0)

@@ -1,4 +1,6 @@
-﻿namespace QuanLyBanHang.Data
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace QuanLyBanHang.Data
 {
     public class HoaDonChiTiet
     {
@@ -13,6 +15,7 @@
 
     public class DanhSachHoaDon_ChiTiet
     {
+        [NotMapped]
         public int ID { get; set; }
         public int HoaDonID { get; set; }
         public int SanPhamID { get; set; }

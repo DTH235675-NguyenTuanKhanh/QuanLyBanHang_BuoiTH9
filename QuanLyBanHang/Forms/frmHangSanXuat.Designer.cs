@@ -31,8 +31,6 @@
             components = new System.ComponentModel.Container();
             groupBox1 = new GroupBox();
             dataGridView = new DataGridView();
-            idDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-            tenHangSanXuatDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
             hangSanXuatBindingSource = new BindingSource(components);
             grbSp = new GroupBox();
             btnXuat = new Button();
@@ -45,6 +43,8 @@
             btnThem = new Button();
             txtTenHangSanXuat = new TextBox();
             label1 = new Label();
+            colID = new DataGridViewTextBoxColumn();
+            tenHangSanXuatDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             ((System.ComponentModel.ISupportInitialize)hangSanXuatBindingSource).BeginInit();
@@ -70,7 +70,7 @@
             dataGridView.AutoGenerateColumns = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { idDataGridViewTextBoxColumn, tenHangSanXuatDataGridViewTextBoxColumn });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { colID, tenHangSanXuatDataGridViewTextBoxColumn });
             dataGridView.DataSource = hangSanXuatBindingSource;
             dataGridView.Dock = DockStyle.Fill;
             dataGridView.Location = new Point(3, 24);
@@ -80,20 +80,6 @@
             dataGridView.Size = new Size(966, 353);
             dataGridView.TabIndex = 0;
             dataGridView.CellContentClick += dataGridView_CellContentClick;
-            // 
-            // idDataGridViewTextBoxColumn
-            // 
-            idDataGridViewTextBoxColumn.DataPropertyName = "Id";
-            idDataGridViewTextBoxColumn.HeaderText = "Id";
-            idDataGridViewTextBoxColumn.MinimumWidth = 6;
-            idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
-            // 
-            // tenHangSanXuatDataGridViewTextBoxColumn
-            // 
-            tenHangSanXuatDataGridViewTextBoxColumn.DataPropertyName = "TenHangSanXuat";
-            tenHangSanXuatDataGridViewTextBoxColumn.HeaderText = "TenHangSanXuat";
-            tenHangSanXuatDataGridViewTextBoxColumn.MinimumWidth = 6;
-            tenHangSanXuatDataGridViewTextBoxColumn.Name = "tenHangSanXuatDataGridViewTextBoxColumn";
             // 
             // hangSanXuatBindingSource
             // 
@@ -229,6 +215,20 @@
             label1.TabIndex = 0;
             label1.Text = "Tên hãng sản xuất(*):";
             // 
+            // colID
+            // 
+            colID.DataPropertyName = "Id";
+            colID.HeaderText = "Id";
+            colID.MinimumWidth = 6;
+            colID.Name = "colID";
+            // 
+            // tenHangSanXuatDataGridViewTextBoxColumn
+            // 
+            tenHangSanXuatDataGridViewTextBoxColumn.DataPropertyName = "TenHangSanXuat";
+            tenHangSanXuatDataGridViewTextBoxColumn.HeaderText = "TenHangSanXuat";
+            tenHangSanXuatDataGridViewTextBoxColumn.MinimumWidth = 6;
+            tenHangSanXuatDataGridViewTextBoxColumn.Name = "tenHangSanXuatDataGridViewTextBoxColumn";
+            // 
             // frmHangSanXuat
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -261,9 +261,9 @@
         private TextBox txtTenHangSanXuat;
         private Label label1;
         private BindingSource hangSanXuatBindingSource;
-        private DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
-        private DataGridViewTextBoxColumn tenHangSanXuatDataGridViewTextBoxColumn;
         private Button btnXuat;
         private Button btnNhap;
+        private DataGridViewTextBoxColumn colID;
+        private DataGridViewTextBoxColumn tenHangSanXuatDataGridViewTextBoxColumn;
     }
 }

@@ -39,7 +39,7 @@
             label1 = new Label();
             groupBox2 = new GroupBox();
             dataGridView = new DataGridView();
-            iDDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            colID = new DataGridViewTextBoxColumn();
             TenSanPham = new DataGridViewTextBoxColumn();
             soLuongBanDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
             donGiaBanDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
@@ -158,7 +158,7 @@
             dataGridView.AutoGenerateColumns = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { iDDataGridViewTextBoxColumn, TenSanPham, soLuongBanDataGridViewTextBoxColumn, donGiaBanDataGridViewTextBoxColumn, ThanhTien });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { colID, TenSanPham, soLuongBanDataGridViewTextBoxColumn, donGiaBanDataGridViewTextBoxColumn, ThanhTien });
             dataGridView.DataSource = hoaDonChiTietBindingSource;
             dataGridView.Location = new Point(6, 137);
             dataGridView.Name = "dataGridView";
@@ -167,14 +167,14 @@
             dataGridView.TabIndex = 13;
             dataGridView.CellContentClick += dataGridView1_CellContentClick;
             // 
-            // iDDataGridViewTextBoxColumn
+            // colID
             // 
-            iDDataGridViewTextBoxColumn.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            iDDataGridViewTextBoxColumn.DataPropertyName = "ID";
-            iDDataGridViewTextBoxColumn.HeaderText = "ID";
-            iDDataGridViewTextBoxColumn.MinimumWidth = 6;
-            iDDataGridViewTextBoxColumn.Name = "iDDataGridViewTextBoxColumn";
-            iDDataGridViewTextBoxColumn.Width = 50;
+            colID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            colID.DataPropertyName = "ID";
+            colID.HeaderText = "ID";
+            colID.MinimumWidth = 6;
+            colID.Name = "colID";
+            colID.Width = 50;
             // 
             // TenSanPham
             // 
@@ -242,8 +242,8 @@
             // numDonGiaBan
             // 
             numDonGiaBan.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            numDonGiaBan.Location = new Point(581, 81);
-            numDonGiaBan.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
+            numDonGiaBan.Location = new Point(352, 83);
+            numDonGiaBan.Maximum = new decimal(new int[] { 100000000, 0, 0, 0 });
             numDonGiaBan.Name = "numDonGiaBan";
             numDonGiaBan.Size = new Size(178, 34);
             numDonGiaBan.TabIndex = 10;
@@ -252,7 +252,7 @@
             // numSoLuongBan
             // 
             numSoLuongBan.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 163);
-            numSoLuongBan.Location = new Point(352, 81);
+            numSoLuongBan.Location = new Point(581, 83);
             numSoLuongBan.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             numSoLuongBan.Name = "numSoLuongBan";
             numSoLuongBan.Size = new Size(178, 34);
@@ -385,13 +385,13 @@
         private Button button1;
         private Button btnXoa;
         private BindingSource hoaDonChiTietBindingSource;
-        private DataGridViewTextBoxColumn iDDataGridViewTextBoxColumn;
+        private Button btnInHoaDon;
+        private Button btnThoat;
+        private Button btnLuuHoaDon;
+        private DataGridViewTextBoxColumn colID;
         private DataGridViewTextBoxColumn TenSanPham;
         private DataGridViewTextBoxColumn soLuongBanDataGridViewTextBoxColumn;
         private DataGridViewTextBoxColumn donGiaBanDataGridViewTextBoxColumn;
         private DataGridViewTextBoxColumn ThanhTien;
-        private Button btnInHoaDon;
-        private Button btnThoat;
-        private Button btnLuuHoaDon;
     }
 }

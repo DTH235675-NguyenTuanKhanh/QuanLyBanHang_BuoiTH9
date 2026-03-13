@@ -59,6 +59,9 @@ namespace QuanLyBanHang.Migrations
                     b.Property<int>("NhanVienID")
                         .HasColumnType("int");
 
+                    b.Property<decimal>("TongTien")
+                        .HasColumnType("decimal(18,2)");
+
                     b.HasKey("ID");
 
                     b.HasIndex("KhachHangID");
