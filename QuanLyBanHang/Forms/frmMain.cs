@@ -1,4 +1,5 @@
 ﻿using QuanLyBanHang.Data;
+using QuanLyBanHang.Reports;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -234,6 +235,18 @@ namespace QuanLyBanHang.Forms
                 child.Close();
             }
             ChuaDangNhap();
+        }
+
+        private void mnuThongKeSanPham_Click(object sender, EventArgs e)
+        {
+            frmThongKeSanPham thongKeSanPham = new frmThongKeSanPham();
+            thongKeSanPham.ShowDialog();
+        }
+
+        private void mnuThongKeDoanhThu_Click(object sender, EventArgs e)
+        {
+            frmThongKeDoanhThu thongKeDoanhThu = new frmThongKeDoanhThu();
+            thongKeDoanhThu.ShowDialog();
         }
     }
 }

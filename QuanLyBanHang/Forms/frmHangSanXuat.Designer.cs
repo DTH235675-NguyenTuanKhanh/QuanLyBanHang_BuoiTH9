@@ -43,12 +43,14 @@
             btnThem = new Button();
             txtTenHangSanXuat = new TextBox();
             label1 = new Label();
-            colID = new DataGridViewTextBoxColumn();
-            tenHangSanXuatDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            hangSanXuatBindingSource1 = new BindingSource(components);
+            idDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             ((System.ComponentModel.ISupportInitialize)hangSanXuatBindingSource).BeginInit();
             grbSp.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)hangSanXuatBindingSource1).BeginInit();
             SuspendLayout();
             // 
             // groupBox1
@@ -70,8 +72,8 @@
             dataGridView.AutoGenerateColumns = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { colID, tenHangSanXuatDataGridViewTextBoxColumn });
-            dataGridView.DataSource = hangSanXuatBindingSource;
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { idDataGridViewTextBoxColumn, dataGridViewTextBoxColumn1 });
+            dataGridView.DataSource = hangSanXuatBindingSource1;
             dataGridView.Dock = DockStyle.Fill;
             dataGridView.Location = new Point(3, 24);
             dataGridView.Margin = new Padding(3, 4, 3, 4);
@@ -83,7 +85,7 @@
             // 
             // hangSanXuatBindingSource
             // 
-            hangSanXuatBindingSource.DataSource = typeof(Data.HangSanXuat);
+            hangSanXuatBindingSource.CurrentChanged += hangSanXuatBindingSource_CurrentChanged;
             // 
             // grbSp
             // 
@@ -215,19 +217,23 @@
             label1.TabIndex = 0;
             label1.Text = "Tên hãng sản xuất(*):";
             // 
-            // colID
+            // hangSanXuatBindingSource1
             // 
-            colID.DataPropertyName = "Id";
-            colID.HeaderText = "Id";
-            colID.MinimumWidth = 6;
-            colID.Name = "colID";
+            hangSanXuatBindingSource1.DataSource = typeof(Data.HangSanXuat);
             // 
-            // tenHangSanXuatDataGridViewTextBoxColumn
+            // idDataGridViewTextBoxColumn
             // 
-            tenHangSanXuatDataGridViewTextBoxColumn.DataPropertyName = "TenHangSanXuat";
-            tenHangSanXuatDataGridViewTextBoxColumn.HeaderText = "TenHangSanXuat";
-            tenHangSanXuatDataGridViewTextBoxColumn.MinimumWidth = 6;
-            tenHangSanXuatDataGridViewTextBoxColumn.Name = "tenHangSanXuatDataGridViewTextBoxColumn";
+            idDataGridViewTextBoxColumn.DataPropertyName = "Id";
+            idDataGridViewTextBoxColumn.HeaderText = "Id";
+            idDataGridViewTextBoxColumn.MinimumWidth = 6;
+            idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            dataGridViewTextBoxColumn1.DataPropertyName = "TenHangSanXuat";
+            dataGridViewTextBoxColumn1.HeaderText = "TenHangSanXuat";
+            dataGridViewTextBoxColumn1.MinimumWidth = 6;
+            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
             // 
             // frmHangSanXuat
             // 
@@ -244,6 +250,7 @@
             ((System.ComponentModel.ISupportInitialize)hangSanXuatBindingSource).EndInit();
             grbSp.ResumeLayout(false);
             grbSp.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)hangSanXuatBindingSource1).EndInit();
             ResumeLayout(false);
         }
 
@@ -265,5 +272,8 @@
         private Button btnNhap;
         private DataGridViewTextBoxColumn colID;
         private DataGridViewTextBoxColumn tenHangSanXuatDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private BindingSource hangSanXuatBindingSource1;
     }
 }

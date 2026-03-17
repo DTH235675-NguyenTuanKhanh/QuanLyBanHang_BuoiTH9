@@ -202,7 +202,7 @@ namespace QuanLyBanHang.Forms
                     // Định nghĩa các cột cho bảng tạm (DataTable)
                     table.Columns.AddRange(new DataColumn[2] {
             new DataColumn("ID", typeof(int)),
-            new DataColumn("TenHangSanXuat", typeof(string)) 
+            new DataColumn("TenHangSanXuat", typeof(string))
         });
 
                     // Lấy dữ liệu từ bảng HangSanXuat trong database
@@ -232,6 +232,11 @@ namespace QuanLyBanHang.Forms
                     MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 }
             }
+        }
+
+        private void hangSanXuatBindingSource_CurrentChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
