@@ -12,7 +12,7 @@ namespace QuanLyBanHang.Reports
     public partial class frmThongKeDoanhThu : Form
     {
         QLBHDbContext context = new QLBHDbContext();
-        QLBHDataSet.DanhSachDoanhThuDataTable danhSachDoanhThuDataTable = new QLBHDataSet.DanhSachDoanhThuDataTable();
+        QLBHDataSet.DanhSachHoaDonDataTable danhSachHoaDonDataTable = new QLBHDataSet.DanhSachHoaDonDataTable();
         string reportsFolder = Application.StartupPath.Replace("bin\\Debug\\net8.0-windows", "Reports");
         public frmThongKeDoanhThu()
         {
@@ -21,26 +21,33 @@ namespace QuanLyBanHang.Reports
 
         private void frmThongKeDoanhThu_Load(object sender, EventArgs e)
         {
-            var danhSachDoanhThu = context.HoaDonChiTiet.Select(r => new DanhSachHoaDon_ChiTiet
+            var danhSachHoaDon = context.HoaDon.Select(r => new DanhSachHoaDon
             {
-                ID = r.HoaDonID,
-                TenSanPham = r.SanPham.TenSanPham,
-                SoLuongBan = r.SoLuongBan,
-                DonGiaBan = r.DonGiaBan,
-                ThanhTien =r.SoLuongBan * r.DonGiaBan
+                ID = r.ID,
+                NhanVienID = r.NhanVienID,
+                HoVaTenNhanVien = r.NhanVien.HoVaTen,
+                KhachHangID = r.KhachHangID,
+                HoVaTenKhachHang = r.KhachHang.HoVaTen,
+                NgayLap = r.NgayLap,
+                GhiChuHoaDon = r.GhiChuHoaDon,
+                TongTienHoaDon = r.HoaDonChiTiet.Sum(r => r.SoLuongBan * r.SanPham.DonGia)
             }).ToList();
-            danhSachDoanhThuDataTable.Clear();
-            foreach (var row in danhSachDoanhThu)
+            danhSachHoaDonDataTable.Clear();
+            foreach (var row in danhSachHoaDon)
             {
-                danhSachDoanhThuDataTable.AddDanhSachDoanhThuRow(row.ID,
-                row.TenSanPham,
-                row.SoLuongBan,
-                row.DonGiaBan,
-                row.ThanhTien);
+                danhSachHoaDonDataTable.AddDanhSachHoaDonRow(
+                    row.ID,
+                    row.NhanVienID,
+                    row.HoVaTenNhanVien,
+                    row.KhachHangID,
+                    row.HoVaTenKhachHang,
+                    row.NgayLap,
+                    row.GhiChuHoaDon,
+                    row.TongTienHoaDon);
             }
             ReportDataSource reportDataSource = new ReportDataSource();
-            reportDataSource.Name = "DanhSachDoanhThu";
-            reportDataSource.Value = danhSachDoanhThuDataTable;
+            reportDataSource.Name = "DanhSachHoaDon";
+            reportDataSource.Value = danhSachHoaDonDataTable;
             reportViewer.LocalReport.DataSources.Clear();
             reportViewer.LocalReport.DataSources.Add(reportDataSource);
             reportViewer.LocalReport.ReportPath = Path.Combine(reportsFolder, "rptThongKeDoanhThu.rdlc");
@@ -65,23 +72,23 @@ namespace QuanLyBanHang.Reports
                 HoVaTenKhachHang = r.KhachHang.HoVaTen,
                 NgayLap = r.NgayLap,
                 GhiChuHoaDon = r.GhiChuHoaDon,
-                TongTienHoaDon = r.HoaDonChiTiet.Sum(r => r.SoLuongBan * r.DonGiaBan)
+                TongTienHoaDon = r.HoaDonChiTiet.Sum(r => r.SoLuongBan * r.SanPham.DonGia)
             });
-            danhSachHoaDon = danhSachHoaDon.Where(r => r.NgayLap >= dtpTuNgay.Value && r.NgayLap <= dtpDenNgay.Value); danhSachDoanhThuDataTable.Clear();
+            danhSachHoaDon = danhSachHoaDon.Where(r => r.NgayLap >= dtpTuNgay.Value && r.NgayLap <= dtpDenNgay.Value); danhSachHoaDonDataTable.Clear();
             foreach (var row in danhSachHoaDon)
             {
-                danhSachDoanhThuDataTable.AddDanhSachHoaDonRow(row.ID,
+                danhSachHoaDonDataTable.AddDanhSachHoaDonRow(row.ID,
                 row.NhanVienID,
                 row.HoVaTenNhanVien,
                 row.KhachHangID,
                 row.HoVaTenKhachHang,
                 row.NgayLap,
                 row.GhiChuHoaDon,
-                row.TongTienHoaDon ?? 0);
+                row.TongTienHoaDon);
             }
             ReportDataSource reportDataSource = new ReportDataSource();
             reportDataSource.Name = "DanhSachHoaDon";
-            reportDataSource.Value = danhSachDoanhThuDataTable;
+            reportDataSource.Value = danhSachHoaDonDataTable;
             reportViewer.LocalReport.DataSources.Clear();
             reportViewer.LocalReport.DataSources.Add(reportDataSource);
             reportViewer.LocalReport.ReportPath = Path.Combine(reportsFolder, "rptThongKeDoanhThu.rdlc");
@@ -96,6 +103,11 @@ namespace QuanLyBanHang.Reports
         private void btnHienTatCa_Click(object sender, EventArgs e)
         {
             frmThongKeDoanhThu_Load(sender, e);
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

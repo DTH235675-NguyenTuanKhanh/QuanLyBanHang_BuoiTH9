@@ -50,7 +50,7 @@ namespace QuanLyBanHang.Forms
                 NgayLap = r.NgayLap,
                 GhiChuHoaDon = r.GhiChuHoaDon,
                 // Tính tổng tiền an toàn hơn
-                TongTienHoaDon = r.HoaDonChiTiet.Sum(ct => (double?)ct.SoLuongBan * (double?)ct.DonGiaBan) ?? 0,
+                TongTienHoaDon = r.HoaDonChiTiet != null ? r.HoaDonChiTiet.Sum(ct => ct.SoLuongBan * ct.SanPham.DonGia) : 0,
                 XemChiTiet = "Xem chi tiết"
             }).ToList();
             dataGridView.DataSource = hd;
@@ -265,7 +265,7 @@ namespace QuanLyBanHang.Forms
 
         private void btnInHoaDon_Click_1(object sender, EventArgs e)
         {
-            id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value.ToString());
+            id = Convert.ToInt32(dataGridView.CurrentRow.Cells["colID"].Value.ToString());
             using (frmInHoaDon inHoaDon = new frmInHoaDon(id))
             {
                 inHoaDon.ShowDialog();

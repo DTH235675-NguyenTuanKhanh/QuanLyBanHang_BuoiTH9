@@ -13,7 +13,7 @@ namespace QuanLyBanHang.Data
         public virtual ObservableCollectionListSource<HoaDonChiTiet> HoaDonChiTiet { get; } = new();
         public virtual KhachHang KhachHang { get; set; } = null!;
         public virtual NhanVien NhanVien { get; set; } = null!;
-        public decimal TongTien { get; internal set; }
+        public decimal TongTien { get; set; }
     }
 
     public class DanhSachHoaDon
@@ -27,7 +27,7 @@ namespace QuanLyBanHang.Data
         public DateTime NgayLap { get; set; }
         public string? GhiChuHoaDon { get; set; }
         public string? XemChiTiet { get; set; } 
-        public double? TongTienHoaDon { get; set; } 
+        public decimal TongTienHoaDon { get; set; } 
     }
 
 }

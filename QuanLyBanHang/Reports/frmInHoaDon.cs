@@ -40,7 +40,8 @@ namespace QuanLyBanHang.Reports
                 danhSachHoaDonChiTietDataTable.Clear();
                 foreach (var row in hoaDonChiTiet)
                 {
-                    danhSachHoaDonChiTietDataTable.AddDanhSachHoaDonChiTietRow(row.ID,
+                    danhSachHoaDonChiTietDataTable.AddDanhSachHoaDonChiTietRow(
+                     row.ID,
                     row.HoaDonID,
                     row.SanPhamID,
                     row.TenSanPham,
@@ -55,10 +56,7 @@ namespace QuanLyBanHang.Reports
                 reportViewer.LocalReport.DataSources.Add(reportDataSource); reportViewer.LocalReport.ReportPath = Path.Combine(reportsFolder, "rptInHoaDon.rdlc");
                 IList<ReportParameter> param = new List<ReportParameter>
                 {
-                new ReportParameter("NgayLap", string.Format("Ngày {0} Tháng {1} Năm {2}",
-                hoaDon.NgayLap.Day,
-                hoaDon.NgayLap.Month,
-                hoaDon.NgayLap.Year)),
+                new ReportParameter("NgayLap", hoaDon.NgayLap.ToString("yyyy-MM-dd HH:mm:ss")),
                 new ReportParameter("NguoiBan_Ten", "CÔNG TY TNHH LAZY ANT"),
                 new ReportParameter("NguoiBan_DiaChi", "Mỹ Phước, TP. Long Xuyên, An Giang"),
                 new ReportParameter("NguoiBan_MaSoThue", "1602162070"),

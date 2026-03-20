@@ -289,6 +289,7 @@
             cboSanPham.Size = new Size(256, 36);
             cboSanPham.TabIndex = 6;
             cboSanPham.SelectedIndexChanged += cboSanPham_SelectedIndexChanged;
+            cboSanPham.SelectionChangeCommitted += cboSanPham_SelectionChangeCommitted;
             // 
             // label4
             // 

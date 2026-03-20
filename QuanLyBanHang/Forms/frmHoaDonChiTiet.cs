@@ -84,8 +84,8 @@ namespace QuanLyBanHang.Forms
                     SanPhamID = r.SanPhamID,
                     TenSanPham = r.SanPham.TenSanPham,
                     SoLuongBan = r.SoLuongBan,
-                    DonGiaBan = r.DonGiaBan,
-                    ThanhTien = Convert.ToInt32(r.SoLuongBan * r.DonGiaBan)
+                    DonGiaBan = r.SanPham.DonGia,
+                    ThanhTien = Convert.ToInt32(r.SoLuongBan * r.SanPham.DonGia)
                 }).ToList();
                 hoaDonChiTiet = new BindingList<DanhSachHoaDon_ChiTiet>(ct);
             }

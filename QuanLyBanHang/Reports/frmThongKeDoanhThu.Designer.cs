@@ -78,7 +78,7 @@
             // 
             dtpDenNgay.Anchor = AnchorStyles.Top;
             dtpDenNgay.Format = DateTimePickerFormat.Custom;
-            dtpDenNgay.Location = new Point(436, 15);
+            dtpDenNgay.Location = new Point(411, 17);
             dtpDenNgay.MaxDate = new DateTime(2100, 12, 31, 0, 0, 0, 0);
             dtpDenNgay.MinDate = new DateTime(2020, 1, 1, 0, 0, 0, 0);
             dtpDenNgay.Name = "dtpDenNgay";
@@ -89,7 +89,7 @@
             // 
             dtpTuNgay.Anchor = AnchorStyles.Top;
             dtpTuNgay.Format = DateTimePickerFormat.Custom;
-            dtpTuNgay.Location = new Point(163, 15);
+            dtpTuNgay.Location = new Point(127, 17);
             dtpTuNgay.MaxDate = new DateTime(2100, 12, 31, 0, 0, 0, 0);
             dtpTuNgay.MinDate = new DateTime(2020, 1, 1, 0, 0, 0, 0);
             dtpTuNgay.Name = "dtpTuNgay";
@@ -113,9 +113,9 @@
             label2.AutoSize = true;
             label2.Location = new Point(330, 20);
             label2.Name = "label2";
-            label2.Size = new Size(109, 20);
+            label2.Size = new Size(75, 20);
             label2.TabIndex = 4;
-            label2.Text = "Loại Sản Phẩm:";
+            label2.Text = "Đến ngày:";
             // 
             // label1
             // 
@@ -123,9 +123,10 @@
             label1.AutoSize = true;
             label1.Location = new Point(56, 20);
             label1.Name = "label1";
-            label1.Size = new Size(110, 20);
+            label1.Size = new Size(65, 20);
             label1.TabIndex = 2;
-            label1.Text = "Hãng Sản Xuất:";
+            label1.Text = "Từ ngày:";
+            label1.Click += label1_Click;
             // 
             // frmThongKeDoanhThu
             // 

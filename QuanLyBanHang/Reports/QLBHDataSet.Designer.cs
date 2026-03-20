@@ -10,7 +10,6 @@
 
 #pragma warning disable 1591
 
-
 namespace QuanLyBanHang.Reports {
     
     
@@ -27,7 +26,7 @@ namespace QuanLyBanHang.Reports {
         
         private DanhSachSanPhamDataTable tableDanhSachSanPham;
         
-        private DanhSachDoanhThuDataTable tableDanhSachDoanhThu;
+        private DanhSachHoaDonDataTable tableDanhSachHoaDon;
         
         private DanhSachHoaDonChiTietDataTable tableDanhSachHoaDonChiTiet;
         
@@ -64,8 +63,8 @@ namespace QuanLyBanHang.Reports {
                 if ((ds.Tables["DanhSachSanPham"] != null)) {
                     base.Tables.Add(new DanhSachSanPhamDataTable(ds.Tables["DanhSachSanPham"]));
                 }
-                if ((ds.Tables["DanhSachDoanhThu"] != null)) {
-                    base.Tables.Add(new DanhSachDoanhThuDataTable(ds.Tables["DanhSachDoanhThu"]));
+                if ((ds.Tables["DanhSachHoaDon"] != null)) {
+                    base.Tables.Add(new DanhSachHoaDonDataTable(ds.Tables["DanhSachHoaDon"]));
                 }
                 if ((ds.Tables["DanhSachHoaDonChiTiet"] != null)) {
                     base.Tables.Add(new DanhSachHoaDonChiTietDataTable(ds.Tables["DanhSachHoaDonChiTiet"]));
@@ -102,9 +101,9 @@ namespace QuanLyBanHang.Reports {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Browsable(false)]
         [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
-        public DanhSachDoanhThuDataTable DanhSachDoanhThu {
+        public DanhSachHoaDonDataTable DanhSachHoaDon {
             get {
-                return this.tableDanhSachDoanhThu;
+                return this.tableDanhSachHoaDon;
             }
         }
         
@@ -188,8 +187,8 @@ namespace QuanLyBanHang.Reports {
                 if ((ds.Tables["DanhSachSanPham"] != null)) {
                     base.Tables.Add(new DanhSachSanPhamDataTable(ds.Tables["DanhSachSanPham"]));
                 }
-                if ((ds.Tables["DanhSachDoanhThu"] != null)) {
-                    base.Tables.Add(new DanhSachDoanhThuDataTable(ds.Tables["DanhSachDoanhThu"]));
+                if ((ds.Tables["DanhSachHoaDon"] != null)) {
+                    base.Tables.Add(new DanhSachHoaDonDataTable(ds.Tables["DanhSachHoaDon"]));
                 }
                 if ((ds.Tables["DanhSachHoaDonChiTiet"] != null)) {
                     base.Tables.Add(new DanhSachHoaDonChiTietDataTable(ds.Tables["DanhSachHoaDonChiTiet"]));
@@ -233,10 +232,10 @@ namespace QuanLyBanHang.Reports {
                     this.tableDanhSachSanPham.InitVars();
                 }
             }
-            this.tableDanhSachDoanhThu = ((DanhSachDoanhThuDataTable)(base.Tables["DanhSachDoanhThu"]));
+            this.tableDanhSachHoaDon = ((DanhSachHoaDonDataTable)(base.Tables["DanhSachHoaDon"]));
             if ((initTable == true)) {
-                if ((this.tableDanhSachDoanhThu != null)) {
-                    this.tableDanhSachDoanhThu.InitVars();
+                if ((this.tableDanhSachHoaDon != null)) {
+                    this.tableDanhSachHoaDon.InitVars();
                 }
             }
             this.tableDanhSachHoaDonChiTiet = ((DanhSachHoaDonChiTietDataTable)(base.Tables["DanhSachHoaDonChiTiet"]));
@@ -257,8 +256,8 @@ namespace QuanLyBanHang.Reports {
             this.SchemaSerializationMode = global::System.Data.SchemaSerializationMode.IncludeSchema;
             this.tableDanhSachSanPham = new DanhSachSanPhamDataTable();
             base.Tables.Add(this.tableDanhSachSanPham);
-            this.tableDanhSachDoanhThu = new DanhSachDoanhThuDataTable();
-            base.Tables.Add(this.tableDanhSachDoanhThu);
+            this.tableDanhSachHoaDon = new DanhSachHoaDonDataTable();
+            base.Tables.Add(this.tableDanhSachHoaDon);
             this.tableDanhSachHoaDonChiTiet = new DanhSachHoaDonChiTietDataTable();
             base.Tables.Add(this.tableDanhSachHoaDonChiTiet);
         }
@@ -271,7 +270,7 @@ namespace QuanLyBanHang.Reports {
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        private bool ShouldSerializeDanhSachDoanhThu() {
+        private bool ShouldSerializeDanhSachHoaDon() {
             return false;
         }
         
@@ -340,7 +339,7 @@ namespace QuanLyBanHang.Reports {
         public delegate void DanhSachSanPhamRowChangeEventHandler(object sender, DanhSachSanPhamRowChangeEvent e);
         
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        public delegate void DanhSachDoanhThuRowChangeEventHandler(object sender, DanhSachDoanhThuRowChangeEvent e);
+        public delegate void DanhSachHoaDonRowChangeEventHandler(object sender, DanhSachHoaDonRowChangeEvent e);
         
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         public delegate void DanhSachHoaDonChiTietRowChangeEventHandler(object sender, DanhSachHoaDonChiTietRowChangeEvent e);
@@ -736,22 +735,28 @@ namespace QuanLyBanHang.Reports {
         ///</summary>
         [global::System.Serializable()]
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
-        public partial class DanhSachDoanhThuDataTable : global::System.Data.TypedTableBase<DanhSachDoanhThuRow> {
+        public partial class DanhSachHoaDonDataTable : global::System.Data.TypedTableBase<DanhSachHoaDonRow> {
             
             private global::System.Data.DataColumn columnID;
             
-            private global::System.Data.DataColumn columnTenSanPham;
+            private global::System.Data.DataColumn columnNhanVienID;
             
-            private global::System.Data.DataColumn columnSoLuongBan;
+            private global::System.Data.DataColumn columnHoVaTenNhanVien;
             
-            private global::System.Data.DataColumn columnDonGiaBan;
+            private global::System.Data.DataColumn columnKhachHangID;
             
-            private global::System.Data.DataColumn columnThanhTien;
+            private global::System.Data.DataColumn columnHoVaTenKhachHang;
+            
+            private global::System.Data.DataColumn columnNgayLap;
+            
+            private global::System.Data.DataColumn columnGhiChuHoaDon;
+            
+            private global::System.Data.DataColumn columnTongTienHoaDon;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public DanhSachDoanhThuDataTable() {
-                this.TableName = "DanhSachDoanhThu";
+            public DanhSachHoaDonDataTable() {
+                this.TableName = "DanhSachHoaDon";
                 this.BeginInit();
                 this.InitClass();
                 this.EndInit();
@@ -759,7 +764,7 @@ namespace QuanLyBanHang.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            internal DanhSachDoanhThuDataTable(global::System.Data.DataTable table) {
+            internal DanhSachHoaDonDataTable(global::System.Data.DataTable table) {
                 this.TableName = table.TableName;
                 if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
                     this.CaseSensitive = table.CaseSensitive;
@@ -778,7 +783,7 @@ namespace QuanLyBanHang.Reports {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [System.ObsoleteAttribute("This API supports obsolete formatter-based serialization. It should not be called" +
                 " or extended by application code.", DiagnosticId="SYSLIB0051")]
-            protected DanhSachDoanhThuDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+            protected DanhSachHoaDonDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
             }
@@ -793,33 +798,57 @@ namespace QuanLyBanHang.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn TenSanPhamColumn {
+            public global::System.Data.DataColumn NhanVienIDColumn {
                 get {
-                    return this.columnTenSanPham;
+                    return this.columnNhanVienID;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn SoLuongBanColumn {
+            public global::System.Data.DataColumn HoVaTenNhanVienColumn {
                 get {
-                    return this.columnSoLuongBan;
+                    return this.columnHoVaTenNhanVien;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn DonGiaBanColumn {
+            public global::System.Data.DataColumn KhachHangIDColumn {
                 get {
-                    return this.columnDonGiaBan;
+                    return this.columnKhachHangID;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn ThanhTienColumn {
+            public global::System.Data.DataColumn HoVaTenKhachHangColumn {
                 get {
-                    return this.columnThanhTien;
+                    return this.columnHoVaTenKhachHang;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn NgayLapColumn {
+                get {
+                    return this.columnNgayLap;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn GhiChuHoaDonColumn {
+                get {
+                    return this.columnGhiChuHoaDon;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn TongTienHoaDonColumn {
+                get {
+                    return this.columnTongTienHoaDon;
                 }
             }
             
@@ -834,56 +863,59 @@ namespace QuanLyBanHang.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public DanhSachDoanhThuRow this[int index] {
+            public DanhSachHoaDonRow this[int index] {
                 get {
-                    return ((DanhSachDoanhThuRow)(this.Rows[index]));
+                    return ((DanhSachHoaDonRow)(this.Rows[index]));
                 }
             }
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public event DanhSachDoanhThuRowChangeEventHandler DanhSachDoanhThuRowChanging;
+            public event DanhSachHoaDonRowChangeEventHandler DanhSachHoaDonRowChanging;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public event DanhSachDoanhThuRowChangeEventHandler DanhSachDoanhThuRowChanged;
+            public event DanhSachHoaDonRowChangeEventHandler DanhSachHoaDonRowChanged;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public event DanhSachDoanhThuRowChangeEventHandler DanhSachDoanhThuRowDeleting;
+            public event DanhSachHoaDonRowChangeEventHandler DanhSachHoaDonRowDeleting;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public event DanhSachDoanhThuRowChangeEventHandler DanhSachDoanhThuRowDeleted;
+            public event DanhSachHoaDonRowChangeEventHandler DanhSachHoaDonRowDeleted;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void AddDanhSachDoanhThuRow(DanhSachDoanhThuRow row) {
+            public void AddDanhSachHoaDonRow(DanhSachHoaDonRow row) {
                 this.Rows.Add(row);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public DanhSachDoanhThuRow AddDanhSachDoanhThuRow(int ID, string TenSanPham, int SoLuongBan, int DonGiaBan, int ThanhTien) {
-                DanhSachDoanhThuRow rowDanhSachDoanhThuRow = ((DanhSachDoanhThuRow)(this.NewRow()));
+            public DanhSachHoaDonRow AddDanhSachHoaDonRow(int ID, int NhanVienID, string HoVaTenNhanVien, int KhachHangID, string HoVaTenKhachHang, System.DateTime NgayLap, string GhiChuHoaDon, decimal TongTienHoaDon) {
+                DanhSachHoaDonRow rowDanhSachHoaDonRow = ((DanhSachHoaDonRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ID,
-                        TenSanPham,
-                        SoLuongBan,
-                        DonGiaBan,
-                        ThanhTien};
-                rowDanhSachDoanhThuRow.ItemArray = columnValuesArray;
-                this.Rows.Add(rowDanhSachDoanhThuRow);
-                return rowDanhSachDoanhThuRow;
+                        NhanVienID,
+                        HoVaTenNhanVien,
+                        KhachHangID,
+                        HoVaTenKhachHang,
+                        NgayLap,
+                        GhiChuHoaDon,
+                        TongTienHoaDon};
+                rowDanhSachHoaDonRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowDanhSachHoaDonRow);
+                return rowDanhSachHoaDonRow;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public DanhSachDoanhThuRow FindByID(int ID) {
-                return ((DanhSachDoanhThuRow)(this.Rows.Find(new object[] {
+            public DanhSachHoaDonRow FindByID(int ID) {
+                return ((DanhSachHoaDonRow)(this.Rows.Find(new object[] {
                             ID})));
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public override global::System.Data.DataTable Clone() {
-                DanhSachDoanhThuDataTable cln = ((DanhSachDoanhThuDataTable)(base.Clone()));
+                DanhSachHoaDonDataTable cln = ((DanhSachHoaDonDataTable)(base.Clone()));
                 cln.InitVars();
                 return cln;
             }
@@ -891,17 +923,20 @@ namespace QuanLyBanHang.Reports {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             protected override global::System.Data.DataTable CreateInstance() {
-                return new DanhSachDoanhThuDataTable();
+                return new DanhSachHoaDonDataTable();
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             internal void InitVars() {
                 this.columnID = base.Columns["ID"];
-                this.columnTenSanPham = base.Columns["TenSanPham"];
-                this.columnSoLuongBan = base.Columns["SoLuongBan"];
-                this.columnDonGiaBan = base.Columns["DonGiaBan"];
-                this.columnThanhTien = base.Columns["ThanhTien"];
+                this.columnNhanVienID = base.Columns["NhanVienID"];
+                this.columnHoVaTenNhanVien = base.Columns["HoVaTenNhanVien"];
+                this.columnKhachHangID = base.Columns["KhachHangID"];
+                this.columnHoVaTenKhachHang = base.Columns["HoVaTenKhachHang"];
+                this.columnNgayLap = base.Columns["NgayLap"];
+                this.columnGhiChuHoaDon = base.Columns["GhiChuHoaDon"];
+                this.columnTongTienHoaDon = base.Columns["TongTienHoaDon"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -909,14 +944,20 @@ namespace QuanLyBanHang.Reports {
             private void InitClass() {
                 this.columnID = new global::System.Data.DataColumn("ID", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnID);
-                this.columnTenSanPham = new global::System.Data.DataColumn("TenSanPham", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnTenSanPham);
-                this.columnSoLuongBan = new global::System.Data.DataColumn("SoLuongBan", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnSoLuongBan);
-                this.columnDonGiaBan = new global::System.Data.DataColumn("DonGiaBan", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnDonGiaBan);
-                this.columnThanhTien = new global::System.Data.DataColumn("ThanhTien", typeof(int), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnThanhTien);
+                this.columnNhanVienID = new global::System.Data.DataColumn("NhanVienID", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnNhanVienID);
+                this.columnHoVaTenNhanVien = new global::System.Data.DataColumn("HoVaTenNhanVien", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnHoVaTenNhanVien);
+                this.columnKhachHangID = new global::System.Data.DataColumn("KhachHangID", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnKhachHangID);
+                this.columnHoVaTenKhachHang = new global::System.Data.DataColumn("HoVaTenKhachHang", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnHoVaTenKhachHang);
+                this.columnNgayLap = new global::System.Data.DataColumn("NgayLap", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnNgayLap);
+                this.columnGhiChuHoaDon = new global::System.Data.DataColumn("GhiChuHoaDon", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnGhiChuHoaDon);
+                this.columnTongTienHoaDon = new global::System.Data.DataColumn("TongTienHoaDon", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTongTienHoaDon);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.columnID}, true));
                 this.columnID.AllowDBNull = false;
@@ -925,28 +966,28 @@ namespace QuanLyBanHang.Reports {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public DanhSachDoanhThuRow NewDanhSachDoanhThuRow() {
-                return ((DanhSachDoanhThuRow)(this.NewRow()));
+            public DanhSachHoaDonRow NewDanhSachHoaDonRow() {
+                return ((DanhSachHoaDonRow)(this.NewRow()));
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
-                return new DanhSachDoanhThuRow(builder);
+                return new DanhSachHoaDonRow(builder);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             protected override global::System.Type GetRowType() {
-                return typeof(DanhSachDoanhThuRow);
+                return typeof(DanhSachHoaDonRow);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowChanged(e);
-                if ((this.DanhSachDoanhThuRowChanged != null)) {
-                    this.DanhSachDoanhThuRowChanged(this, new DanhSachDoanhThuRowChangeEvent(((DanhSachDoanhThuRow)(e.Row)), e.Action));
+                if ((this.DanhSachHoaDonRowChanged != null)) {
+                    this.DanhSachHoaDonRowChanged(this, new DanhSachHoaDonRowChangeEvent(((DanhSachHoaDonRow)(e.Row)), e.Action));
                 }
             }
             
@@ -954,8 +995,8 @@ namespace QuanLyBanHang.Reports {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowChanging(e);
-                if ((this.DanhSachDoanhThuRowChanging != null)) {
-                    this.DanhSachDoanhThuRowChanging(this, new DanhSachDoanhThuRowChangeEvent(((DanhSachDoanhThuRow)(e.Row)), e.Action));
+                if ((this.DanhSachHoaDonRowChanging != null)) {
+                    this.DanhSachHoaDonRowChanging(this, new DanhSachHoaDonRowChangeEvent(((DanhSachHoaDonRow)(e.Row)), e.Action));
                 }
             }
             
@@ -963,8 +1004,8 @@ namespace QuanLyBanHang.Reports {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowDeleted(e);
-                if ((this.DanhSachDoanhThuRowDeleted != null)) {
-                    this.DanhSachDoanhThuRowDeleted(this, new DanhSachDoanhThuRowChangeEvent(((DanhSachDoanhThuRow)(e.Row)), e.Action));
+                if ((this.DanhSachHoaDonRowDeleted != null)) {
+                    this.DanhSachHoaDonRowDeleted(this, new DanhSachHoaDonRowChangeEvent(((DanhSachHoaDonRow)(e.Row)), e.Action));
                 }
             }
             
@@ -972,14 +1013,14 @@ namespace QuanLyBanHang.Reports {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowDeleting(e);
-                if ((this.DanhSachDoanhThuRowDeleting != null)) {
-                    this.DanhSachDoanhThuRowDeleting(this, new DanhSachDoanhThuRowChangeEvent(((DanhSachDoanhThuRow)(e.Row)), e.Action));
+                if ((this.DanhSachHoaDonRowDeleting != null)) {
+                    this.DanhSachHoaDonRowDeleting(this, new DanhSachHoaDonRowChangeEvent(((DanhSachHoaDonRow)(e.Row)), e.Action));
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void RemoveDanhSachDoanhThuRow(DanhSachDoanhThuRow row) {
+            public void RemoveDanhSachHoaDonRow(DanhSachHoaDonRow row) {
                 this.Rows.Remove(row);
             }
             
@@ -1006,7 +1047,7 @@ namespace QuanLyBanHang.Reports {
                 type.Attributes.Add(attribute1);
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
                 attribute2.Name = "tableTypeName";
-                attribute2.FixedValue = "DanhSachDoanhThuDataTable";
+                attribute2.FixedValue = "DanhSachHoaDonDataTable";
                 type.Attributes.Add(attribute2);
                 type.Particle = sequence;
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
@@ -1044,11 +1085,6 @@ namespace QuanLyBanHang.Reports {
                 }
                 xs.Add(dsSchema);
                 return type;
-            }
-
-            internal void AddDanhSachHoaDonRow(int iD, int nhanVienID, string hoVaTenNhanVien, int khachHangID, string hoVaTenKhachHang, DateTime ngayLap, string ghiChuHoaDon, double v)
-            {
-                throw new NotImplementedException();
             }
         }
         
@@ -1677,138 +1713,222 @@ namespace QuanLyBanHang.Reports {
         /// <summary>
         ///Represents strongly named DataRow class.
         ///</summary>
-        public partial class DanhSachDoanhThuRow : global::System.Data.DataRow {
+        public partial class DanhSachHoaDonRow : global::System.Data.DataRow {
             
-            private DanhSachDoanhThuDataTable tableDanhSachDoanhThu;
+            private DanhSachHoaDonDataTable tableDanhSachHoaDon;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            internal DanhSachDoanhThuRow(global::System.Data.DataRowBuilder rb) : 
+            internal DanhSachHoaDonRow(global::System.Data.DataRowBuilder rb) : 
                     base(rb) {
-                this.tableDanhSachDoanhThu = ((DanhSachDoanhThuDataTable)(this.Table));
+                this.tableDanhSachHoaDon = ((DanhSachHoaDonDataTable)(this.Table));
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public int ID {
                 get {
-                    return ((int)(this[this.tableDanhSachDoanhThu.IDColumn]));
+                    return ((int)(this[this.tableDanhSachHoaDon.IDColumn]));
                 }
                 set {
-                    this[this.tableDanhSachDoanhThu.IDColumn] = value;
+                    this[this.tableDanhSachHoaDon.IDColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public string TenSanPham {
+            public int NhanVienID {
                 get {
                     try {
-                        return ((string)(this[this.tableDanhSachDoanhThu.TenSanPhamColumn]));
+                        return ((int)(this[this.tableDanhSachHoaDon.NhanVienIDColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'TenSanPham\' in table \'DanhSachDoanhThu\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'NhanVienID\' in table \'DanhSachHoaDon\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDanhSachDoanhThu.TenSanPhamColumn] = value;
+                    this[this.tableDanhSachHoaDon.NhanVienIDColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public int SoLuongBan {
+            public string HoVaTenNhanVien {
                 get {
                     try {
-                        return ((int)(this[this.tableDanhSachDoanhThu.SoLuongBanColumn]));
+                        return ((string)(this[this.tableDanhSachHoaDon.HoVaTenNhanVienColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'SoLuongBan\' in table \'DanhSachDoanhThu\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'HoVaTenNhanVien\' in table \'DanhSachHoaDon\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDanhSachDoanhThu.SoLuongBanColumn] = value;
+                    this[this.tableDanhSachHoaDon.HoVaTenNhanVienColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public int DonGiaBan {
+            public int KhachHangID {
                 get {
                     try {
-                        return ((int)(this[this.tableDanhSachDoanhThu.DonGiaBanColumn]));
+                        return ((int)(this[this.tableDanhSachHoaDon.KhachHangIDColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'DonGiaBan\' in table \'DanhSachDoanhThu\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'KhachHangID\' in table \'DanhSachHoaDon\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDanhSachDoanhThu.DonGiaBanColumn] = value;
+                    this[this.tableDanhSachHoaDon.KhachHangIDColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public int ThanhTien {
+            public string HoVaTenKhachHang {
                 get {
                     try {
-                        return ((int)(this[this.tableDanhSachDoanhThu.ThanhTienColumn]));
+                        return ((string)(this[this.tableDanhSachHoaDon.HoVaTenKhachHangColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ThanhTien\' in table \'DanhSachDoanhThu\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'HoVaTenKhachHang\' in table \'DanhSachHoaDon\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableDanhSachDoanhThu.ThanhTienColumn] = value;
+                    this[this.tableDanhSachHoaDon.HoVaTenKhachHangColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsTenSanPhamNull() {
-                return this.IsNull(this.tableDanhSachDoanhThu.TenSanPhamColumn);
+            public System.DateTime NgayLap {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tableDanhSachHoaDon.NgayLapColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'NgayLap\' in table \'DanhSachHoaDon\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableDanhSachHoaDon.NgayLapColumn] = value;
+                }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetTenSanPhamNull() {
-                this[this.tableDanhSachDoanhThu.TenSanPhamColumn] = global::System.Convert.DBNull;
+            public string GhiChuHoaDon {
+                get {
+                    try {
+                        return ((string)(this[this.tableDanhSachHoaDon.GhiChuHoaDonColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'GhiChuHoaDon\' in table \'DanhSachHoaDon\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableDanhSachHoaDon.GhiChuHoaDonColumn] = value;
+                }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsSoLuongBanNull() {
-                return this.IsNull(this.tableDanhSachDoanhThu.SoLuongBanColumn);
+            public decimal TongTienHoaDon {
+                get {
+                    try {
+                        return ((decimal)(this[this.tableDanhSachHoaDon.TongTienHoaDonColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TongTienHoaDon\' in table \'DanhSachHoaDon\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableDanhSachHoaDon.TongTienHoaDonColumn] = value;
+                }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetSoLuongBanNull() {
-                this[this.tableDanhSachDoanhThu.SoLuongBanColumn] = global::System.Convert.DBNull;
+            public bool IsNhanVienIDNull() {
+                return this.IsNull(this.tableDanhSachHoaDon.NhanVienIDColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsDonGiaBanNull() {
-                return this.IsNull(this.tableDanhSachDoanhThu.DonGiaBanColumn);
+            public void SetNhanVienIDNull() {
+                this[this.tableDanhSachHoaDon.NhanVienIDColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetDonGiaBanNull() {
-                this[this.tableDanhSachDoanhThu.DonGiaBanColumn] = global::System.Convert.DBNull;
+            public bool IsHoVaTenNhanVienNull() {
+                return this.IsNull(this.tableDanhSachHoaDon.HoVaTenNhanVienColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsThanhTienNull() {
-                return this.IsNull(this.tableDanhSachDoanhThu.ThanhTienColumn);
+            public void SetHoVaTenNhanVienNull() {
+                this[this.tableDanhSachHoaDon.HoVaTenNhanVienColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetThanhTienNull() {
-                this[this.tableDanhSachDoanhThu.ThanhTienColumn] = global::System.Convert.DBNull;
+            public bool IsKhachHangIDNull() {
+                return this.IsNull(this.tableDanhSachHoaDon.KhachHangIDColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetKhachHangIDNull() {
+                this[this.tableDanhSachHoaDon.KhachHangIDColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsHoVaTenKhachHangNull() {
+                return this.IsNull(this.tableDanhSachHoaDon.HoVaTenKhachHangColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetHoVaTenKhachHangNull() {
+                this[this.tableDanhSachHoaDon.HoVaTenKhachHangColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsNgayLapNull() {
+                return this.IsNull(this.tableDanhSachHoaDon.NgayLapColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetNgayLapNull() {
+                this[this.tableDanhSachHoaDon.NgayLapColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsGhiChuHoaDonNull() {
+                return this.IsNull(this.tableDanhSachHoaDon.GhiChuHoaDonColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetGhiChuHoaDonNull() {
+                this[this.tableDanhSachHoaDon.GhiChuHoaDonColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsTongTienHoaDonNull() {
+                return this.IsNull(this.tableDanhSachHoaDon.TongTienHoaDonColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetTongTienHoaDonNull() {
+                this[this.tableDanhSachHoaDon.TongTienHoaDonColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -2044,22 +2164,22 @@ namespace QuanLyBanHang.Reports {
         ///Row event argument class
         ///</summary>
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        public class DanhSachDoanhThuRowChangeEvent : global::System.EventArgs {
+        public class DanhSachHoaDonRowChangeEvent : global::System.EventArgs {
             
-            private DanhSachDoanhThuRow eventRow;
+            private DanhSachHoaDonRow eventRow;
             
             private global::System.Data.DataRowAction eventAction;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public DanhSachDoanhThuRowChangeEvent(DanhSachDoanhThuRow row, global::System.Data.DataRowAction action) {
+            public DanhSachHoaDonRowChangeEvent(DanhSachHoaDonRow row, global::System.Data.DataRowAction action) {
                 this.eventRow = row;
                 this.eventAction = action;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public DanhSachDoanhThuRow Row {
+            public DanhSachHoaDonRow Row {
                 get {
                     return this.eventRow;
                 }

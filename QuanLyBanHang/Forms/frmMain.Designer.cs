@@ -226,7 +226,7 @@
             // toolStripStatusLabel1
             // 
             toolStripStatusLabel1.Name = "toolStripStatusLabel1";
-            toolStripStatusLabel1.Size = new Size(839, 20);
+            toolStripStatusLabel1.Size = new Size(800, 20);
             toolStripStatusLabel1.Spring = true;
             // 
             // lblLienKet
