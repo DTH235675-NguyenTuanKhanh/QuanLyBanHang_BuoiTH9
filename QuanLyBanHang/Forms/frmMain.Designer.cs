@@ -54,6 +54,7 @@
             lblTrangThai = new ToolStripStatusLabel();
             toolStripStatusLabel1 = new ToolStripStatusLabel();
             lblLienKet = new ToolStripStatusLabel();
+            helpProvider1 = new HelpProvider();
             menuStrip1.SuspendLayout();
             statusStrip1.SuspendLayout();
             SuspendLayout();
@@ -200,6 +201,7 @@
             mnuHuongDanSuDung.ShortcutKeys = Keys.Control | Keys.F1;
             mnuHuongDanSuDung.Size = new Size(281, 26);
             mnuHuongDanSuDung.Text = "Hướng dẫn sử dụng";
+            mnuHuongDanSuDung.Click += mnuHuongDanSuDung_Click;
             // 
             // mnuThongTinPhamMem
             // 
@@ -226,7 +228,7 @@
             // toolStripStatusLabel1
             // 
             toolStripStatusLabel1.Name = "toolStripStatusLabel1";
-            toolStripStatusLabel1.Size = new Size(800, 20);
+            toolStripStatusLabel1.Size = new Size(839, 20);
             toolStripStatusLabel1.Spring = true;
             // 
             // lblLienKet
@@ -237,6 +239,10 @@
             lblLienKet.Text = "© 2024 FIT";
             lblLienKet.Click += lblLienKet_Click;
             // 
+            // helpProvider1
+            // 
+            helpProvider1.HelpNamespace = "https://dth235675-nguyentuankhanh.github.io/HuongDanBT/";
+            // 
             // frmMain
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -244,9 +250,11 @@
             ClientSize = new Size(1053, 497);
             Controls.Add(statusStrip1);
             Controls.Add(menuStrip1);
+            helpProvider1.SetHelpNavigator(this, HelpNavigator.Topic);
             IsMdiContainer = true;
             MainMenuStrip = menuStrip1;
             Name = "frmMain";
+            helpProvider1.SetShowHelp(this, true);
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Quản Lý Bán Hàng";
             WindowState = FormWindowState.Maximized;
@@ -287,5 +295,6 @@
         private ToolStripStatusLabel lblTrangThai;
         private ToolStripStatusLabel toolStripStatusLabel1;
         private ToolStripStatusLabel lblLienKet;
+        private HelpProvider helpProvider1;
     }
 }

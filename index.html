@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng Dẫn Sử Dụng - Hệ Thống Quản Lý Bán Hàng</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; margin: 0; display: flex; }
+        /* Sidebar */
+        .sidebar { width: 250px; background: #2c3e50; color: white; height: 100vh; position: fixed; padding: 20px; }
+        .sidebar h2 { font-size: 1.2rem; border-bottom: 1px solid #555; padding-bottom: 10px; }
+        .sidebar a { display: block; color: #bdc3c7; text-decoration: none; margin: 15px 0; transition: 0.3s; }
+        .sidebar a:hover { color: white; padding-left: 10px; }
+        /* Content */
+        .main-content { margin-left: 290px; padding: 40px; max-width: 900px; }
+        .section { margin-bottom: 50px; scroll-margin-top: 20px; }
+        h1 { color: #2980b9; border-bottom: 2px solid #2980b9; }
+        h2 { color: #2c3e50; background: #ecf0f1; padding: 10px; border-radius: 5px; }
+        .feature-img { width: 100%; border: 1px solid #ddd; border-radius: 8px; margin: 15px 0; }
+        .step-list { background: #f9f9f9; padding: 20px; border-left: 5px solid #2980b9; list-style-type: decimal; }
+        .step-list li { margin-bottom: 10px; }
+        .badge { background: #e74c3c; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>📚 NỘI DUNG</h2>
+        <a href="#tong-quan">Tổng quan hệ thống</a>
+        <a href="#san-pham">Quản lý Sản phẩm</a>
+        <a href="#khach-hang">Quản lý Khách hàng</a>
+        <a href="#hoa-don">Lập Hóa đơn Bán hàng</a>
+        <a href="#nhan-vien">Quản trị Nhân viên</a>
+    </div>
+
+    <div class="main-content">
+        <h1>Hướng Dẫn Sử Dụng Hệ Thống Quản Lý Bán Hàng</h1>
+        <p>Chào mừng bạn đến với hệ thống quản lý bán hàng chuyên nghiệp. Tài liệu này giúp bạn làm quen với các chức năng chính của phần mềm.</p>
+
+        <div id="tong-quan" class="section">
+            <h2>1. Tổng quan hệ thống</h2>
+            <p>Hệ thống hỗ trợ quản lý toàn diện từ danh mục <strong>Sản phẩm</strong>, <strong>Loại sản phẩm</strong>, <strong>Hãng sản xuất</strong> cho đến quy trình bán hàng và quản lý nhân sự.</p>
+        </div>
+
+        <div id="san-pham" class="section">
+            <h2>2. Quản lý Sản phẩm & Danh mục</h2>
+            <p>Giúp bạn quản lý kho hàng và thông tin chi tiết từng mặt hàng.</p>
+            <ol class="step-list">
+                <li>Truy cập menu <strong>Sản Phẩm</strong>.</li>
+                <li>Nhấn <strong>Thêm mới</strong> để nhập: Tên sản phẩm, Đơn giá, Số lượng, Hãng sản xuất (từ danh sách có sẵn).</li>
+                <li>Tải lên <strong>Hình ảnh</strong> minh họa để nhân viên dễ nhận diện.</li>
+                <li>Nhấn <strong>Lưu</strong> để cập nhật vào cơ sở dữ liệu.</li>
+            </ol>
+        </div>
+
+        <div id="hoa-don" class="section">
+            <h2>3. Lập Hóa đơn & Bán hàng <span class="badge">Quan trọng</span></h2>
+            <p>Đây là chức năng chính để ghi nhận doanh thu.</p>
+            <ol class="step-list">
+                <li>Vào mục <strong>Hóa Đơn</strong> -> Chọn <strong>Lập hóa đơn mới</strong>.</li>
+                <li>Chọn <strong>Khách hàng</strong> từ danh sách hoặc thêm khách hàng mới.</li>
+                <li><strong>Thêm chi tiết:</strong> Chọn sản phẩm và nhập <strong>Số lượng bán</strong>. Hệ thống sẽ tự động tính thành tiền dựa trên <code>DonGiaBan</code>.</li>
+                <li>Hệ thống sẽ tự động tính <strong>Tổng Tiền</strong> của hóa đơn.</li>
+                <li>Nhấn <strong>Hoàn tất</strong> để xuất hóa đơn và trừ số lượng trong kho.</li>
+            </ol>
+        </div>
+
+        <div id="nhan-vien" class="section">
+            <h2>4. Quản trị Nhân viên & Bảo mật</h2>
+            <p>Chỉ dành cho tài khoản có quyền Quản trị (<code>QuyenHan = true</code>).</p>
+            <ul>
+                <li>Cấp tài khoản và mật khẩu cho nhân viên mới.</li>
+                <li>Theo dõi ai là người lập hóa đơn thông qua trường <code>NhanVienID</code> trên mỗi hóa đơn.</li>
+            </ul>
+        </div>
+
+        <hr>
+        <p style="text-align: center; color: #888;">&copy; 2026 Hệ Thống Quản Lý Bán Hàng - Dự án C# Entity Framework</p>
+    </div>
+
+</body>
+</html>

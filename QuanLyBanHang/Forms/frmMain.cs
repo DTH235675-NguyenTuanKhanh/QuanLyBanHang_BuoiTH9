@@ -248,5 +248,10 @@ namespace QuanLyBanHang.Forms
             frmThongKeDoanhThu thongKeDoanhThu = new frmThongKeDoanhThu();
             thongKeDoanhThu.ShowDialog();
         }
+
+        private void mnuHuongDanSuDung_Click(object sender, EventArgs e)
+        {
+            Help.ShowHelp(this, helpProvider1.HelpNamespace);
+        }
     }
 }
